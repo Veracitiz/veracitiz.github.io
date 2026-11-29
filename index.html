@@ -3023,8 +3023,8 @@ body:not([data-focus]) main>#perspectives{display:none}
   <button id="edList" hidden>Changes (0)</button>
 </div>
 <div class="xp-scrim" id="xpScrim" hidden aria-hidden="true"></div>
-<div class="xp" id="xp" role="dialog" aria-label="Talk to an expert" hidden>
-  <div class="xp-h"><span class="xp-av"><img src="assets/vz-favicon.svg" alt="" width="24" height="24"></span><div class="xp-t"><b>Veracitiz expert</b><small><i></i>Ask us anything</small></div><button type="button" class="xp-x" id="xpX" aria-label="Close chat">×</button></div>
+<div class="xp" id="xp" role="dialog" aria-label="Ask Veracitiz chat" hidden>
+  <div class="xp-h"><span class="xp-av"><img src="assets/vz-favicon.svg" alt="" width="24" height="24"></span><div class="xp-t"><b>Ask Veracitiz</b><small><i></i>Chat with our assistant</small></div><button type="button" class="xp-x" id="xpX" aria-label="Close chat">×</button></div>
   <button type="button" class="xp-enq" id="xpEnq"><span>Want a person to reply?</span><b>Send an enquiry →</b></button>
   <div class="xp-m" id="xpM" role="log" aria-live="polite"></div>
   <div class="xp-s" id="xpS"></div>
@@ -3359,7 +3359,7 @@ function xRich(el,txt){txt=String(txt).replace(/\s*\u2014\s*|\s+\u2013\s+/g,', '
   flush()}
 const xScroll=()=>{xM.scrollTop=xM.scrollHeight};
 function xOpen(from){clearTimeout(xShutT);xp.classList.remove('shut');xFrom=from||xFrom;
-  X={hist:[],busy:false,form:null};xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your Veracitiz expert assistant. Ask me about our services, agents, platforms, leadership or offices."));
+  X={hist:[],busy:false,form:null};xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your assistant here. Ask me about our services, agents, platforms, leadership or offices."));
   ['What does Veracitiz do?','Which platforms do you work on?','Where are your offices?','Who leads the company?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>xAsk(q));xS.append(b)});
   xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
 function xClose(){if(xp.hidden)return;X=null;const done=()=>{xp.hidden=true;xScrim.hidden=true;xp.classList.remove('shut');if(xFrom&&document.contains(xFrom))try{xFrom.focus({preventScroll:true})}catch(_){}};
