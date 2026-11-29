@@ -483,7 +483,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 3px rgba(227,38,45,.3)}}
 .cform .mic{color:#9aa2bd}.cform .mic:hover{background:rgba(255,255,255,.1);color:#fff}.mic.on,.mic.on:hover,.cform .mic.on,.cform .mic.on:hover{background:#e3262d;color:#fff}
 /* ---- CSR page: interactive stories, counters and photo viewer ---- */
-#csr .lgrid.cs-top{align-items:stretch}#csr .lgrid.cs-top>div:first-child{display:flex;flex-direction:column;justify-content:center}
+#csr .lgrid.cs-top{align-items:stretch}#csr .lgrid.cs-top>div:first-child{display:flex;flex-direction:column;justify-content:flex-start}
 .cs-jump{margin-top:22px}
 .cs-open:focus-visible,.cs-g:focus-visible,.cs-chips button:focus-visible,.cs-ar:focus-visible,.cs-th button:focus-visible,.cs-x:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -623,7 +623,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.kp-seg,.kp-tip{transition:none}}
 .kp-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px 32px;margin-bottom:22px}
 .kp-head .lead{margin-top:10px}
-#knowledge-hub .crumbs{margin-bottom:14px}
+#knowledge-hub .crumbs{margin-bottom:22px}
 /* every page opened from the menu starts the same distance under the menu bar */
 .view>section:first-of-type{padding-top:38px}
 .kp-pla{scroll-margin-top:96px}
@@ -1131,7 +1131,7 @@ body.ed .edh{outline:2px dashed var(--a1);outline-offset:3px;border-radius:4px;c
 .vgrid[hidden],.vempty[hidden]{display:none}
 /* careers */
 #careers .lhero{padding-bottom:clamp(8px,1.4vw,16px)}
-.cr-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:stretch;margin-top:clamp(8px,2vw,24px)}
+.cr-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:stretch;margin-top:0}
 .cr-left{display:flex;flex-direction:column;justify-content:center;gap:28px}
 .cr-facts{margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;gap:16px}
 .cr-facts div{display:grid;gap:4px}
@@ -1699,7 +1699,7 @@ body:not([data-focus]) main>#perspectives{display:none}
     <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#top">Home</a><span aria-hidden="true">/</span><a href="#company">Company</a><span aria-hidden="true">/</span><span aria-current="location">Who we are</span></nav>
     <div class="partner">
       <div class="rv">
-        <h2 id="h-co" style="margin-top:20px">Consulting DNA.<br><span class="grad">Enterprise-grade delivery.</span></h2>
+        <h2 id="h-co">Consulting DNA.<br><span class="grad">Enterprise-grade delivery.</span></h2>
         <p class="lead">Founded in 2011 by former Deloitte and IBM colleagues. 150+ techno-functional consultants and 300+ man-years of analytics and data science experience, serving large enterprises across India, the Middle East, Africa and Southeast Asia.</p>
         <a class="btn line" href="#leadership" style="margin-top:22px">Meet the leadership team <span>→</span></a>
       </div>
