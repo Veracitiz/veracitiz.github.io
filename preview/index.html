@@ -1628,7 +1628,7 @@ body:not([data-focus]) main>#perspectives{display:none}
       </div>
       <div class="chat" id="agChat" hidden role="region" aria-label="Chat with the agent">
         <div class="ci">
-          <div class="bar"><i></i><i></i><i></i><span id="cName">agent chat</span><button type="button" class="cback" id="cBack">Back to Home</button></div>
+          <div class="bar"><i></i><i></i><i></i><span id="cName">agent chat</span><button type="button" class="cback" id="cBack" aria-label="Back to the agent run">Back</button></div>
           <div class="cmsgs" id="cMsgs" role="log" aria-live="polite"></div>
           <div class="csug" id="cSug"></div>
           <form class="cform" id="cForm" autocomplete="off"><input id="cIn" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn go" type="submit" id="cSend">Send</button></form>
