@@ -483,7 +483,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 3px rgba(227,38,45,.3)}}
 .cform .mic{color:#9aa2bd}.cform .mic:hover{background:rgba(255,255,255,.1);color:#fff}.mic.on,.mic.on:hover,.cform .mic.on,.cform .mic.on:hover{background:#e3262d;color:#fff}
 /* ---- CSR page: interactive stories, counters and photo viewer ---- */
-#csr .lgrid.cs-top{align-items:stretch}#csr .lgrid.cs-top>div:first-child{display:flex;flex-direction:column;justify-content:center}
+#csr .lgrid.cs-top{align-items:stretch}#csr .lgrid.cs-top>div:first-child{display:flex;flex-direction:column;justify-content:flex-start}
 .cs-jump{margin-top:22px}
 .cs-open:focus-visible,.cs-g:focus-visible,.cs-chips button:focus-visible,.cs-ar:focus-visible,.cs-th button:focus-visible,.cs-x:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -623,7 +623,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.kp-seg,.kp-tip{transition:none}}
 .kp-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px 32px;margin-bottom:22px}
 .kp-head .lead{margin-top:10px}
-#knowledge-hub .crumbs{margin-bottom:14px}
+#knowledge-hub .crumbs{margin-bottom:18px}
 /* every page opened from the menu starts the same distance under the menu bar */
 .view>section:first-of-type{padding-top:38px}
 .kp-pla{scroll-margin-top:96px}
@@ -990,7 +990,7 @@ body.ed .edh{outline:2px dashed var(--a1);outline-offset:3px;border-radius:4px;c
 
 /* ---- leadership page ---- */
 .lhero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(20px,2.4vw,32px)}
-.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--mute);margin-bottom:22px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--mute);margin-bottom:18px}
 .crumbs a{color:var(--mute)}.crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink);font-weight:500}
 .lgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
@@ -1131,7 +1131,7 @@ body.ed .edh{outline:2px dashed var(--a1);outline-offset:3px;border-radius:4px;c
 .vgrid[hidden],.vempty[hidden]{display:none}
 /* careers */
 #careers .lhero{padding-bottom:clamp(8px,1.4vw,16px)}
-.cr-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:stretch;margin-top:clamp(8px,2vw,24px)}
+.cr-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,96px);align-items:stretch;margin-top:0}
 .cr-left{display:flex;flex-direction:column;justify-content:center;gap:28px}
 .cr-facts{margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:space-between;gap:16px}
 .cr-facts div{display:grid;gap:4px}
@@ -1140,7 +1140,7 @@ body.ed .edh{outline:2px dashed var(--a1);outline-offset:3px;border-radius:4px;c
 #careers .cr-hero .lh{font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.03em;margin:0;max-width:20ch}
 #careers .cr-hero .lead{max-width:44ch;margin-top:22px}
 .cr-chart{border-radius:36px;padding:clamp(16px,2.4vw,30px);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
-.cr-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.cr-chart svg{display:block;width:100%;height:auto;max-height:236px;overflow:visible}
 .cr-chart .grid line{stroke:var(--line);stroke-width:1}
 .cr-chart .b{transform-box:fill-box;transform-origin:50% 100%;animation:crbar .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms + 250ms)}
 @keyframes crbar{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
@@ -1699,7 +1699,7 @@ body:not([data-focus]) main>#perspectives{display:none}
     <nav class="crumbs rv" aria-label="Breadcrumb"><a href="#top">Home</a><span aria-hidden="true">/</span><a href="#company">Company</a><span aria-hidden="true">/</span><span aria-current="location">Who we are</span></nav>
     <div class="partner">
       <div class="rv">
-        <h2 id="h-co" style="margin-top:20px">Consulting DNA.<br><span class="grad">Enterprise-grade delivery.</span></h2>
+        <h2 id="h-co">Consulting DNA.<br><span class="grad">Enterprise-grade delivery.</span></h2>
         <p class="lead">Founded in 2011 by former Deloitte and IBM colleagues. 150+ techno-functional consultants and 300+ man-years of analytics and data science experience, serving large enterprises across India, the Middle East, Africa and Southeast Asia.</p>
         <a class="btn line" href="#leadership" style="margin-top:22px">Meet the leadership team <span>→</span></a>
       </div>
@@ -2126,15 +2126,15 @@ body:not([data-focus]) main>#perspectives{display:none}
         </div>
         <dl class="cr-facts" aria-label="Veracitiz at a glance"><div><dt>2011</dt><dd>founded</dd></div><div><dt>150+</dt><dd>consultants</dd></div><div><dt>Gold</dt><dd>IBM Business Partner</dd></div><div><dt>4</dt><dd>countries with offices</dd></div></dl>
       </div>
-      <div class="cr-chart" aria-hidden="true"><svg viewBox="0 0 424 262" role="presentation" focusable="false">
+      <div class="cr-chart" aria-hidden="true"><svg viewBox="0 0 610 262" role="presentation" focusable="false">
   <defs>
     <linearGradient id="crg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
     <linearGradient id="crs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
   </defs>
-  <g class="grid"><line x1="14" x2="410" y1="250" y2="250"/><line x1="14" x2="410" y1="190" y2="190"/><line x1="14" x2="410" y1="130" y2="130"/><line x1="14" x2="410" y1="70" y2="70"/></g>
-  <rect class="b" style="--i:0" x="26" y="190" width="30" height="60" rx="7" fill="url(#crg)"/><rect class="b" style="--i:1" x="70" y="164" width="30" height="86" rx="7" fill="url(#crg)"/><rect class="b" style="--i:2" x="114" y="172" width="30" height="78" rx="7" fill="url(#crg)"/><rect class="b" style="--i:3" x="158" y="138" width="30" height="112" rx="7" fill="url(#crg)"/><rect class="b" style="--i:4" x="202" y="120" width="30" height="130" rx="7" fill="url(#crg)"/><rect class="b" style="--i:5" x="246" y="126" width="30" height="124" rx="7" fill="url(#crg)"/><rect class="b" style="--i:6" x="290" y="86" width="30" height="164" rx="7" fill="url(#crg)"/><rect class="b f" style="--i:7" x="335" y="55" width="28" height="194" rx="7" fill="none" stroke="url(#crs)" stroke-width="2" stroke-dasharray="5 6"/><rect class="b f" style="--i:8" x="379" y="25" width="28" height="224" rx="7" fill="none" stroke="url(#crs)" stroke-width="2" stroke-dasharray="5 6"/>
-  <path class="tr" d="M41 176 L85 150 L129 158 L173 124 L217 106 L261 112 L305 72 L349 40 L393 10" pathLength="1"/>
-  <circle class="dot" cx="393" cy="10" r="6"/>
+  <g class="grid"><line x1="14" x2="596" y1="250" y2="250"/><line x1="14" x2="596" y1="190" y2="190"/><line x1="14" x2="596" y1="130" y2="130"/><line x1="14" x2="596" y1="70" y2="70"/></g>
+  <rect class="b" style="--i:0" x="26" y="190" width="30" height="60" rx="7" fill="url(#crg)"/><rect class="b" style="--i:1" x="70" y="164" width="30" height="86" rx="7" fill="url(#crg)"/><rect class="b" style="--i:2" x="114" y="172" width="30" height="78" rx="7" fill="url(#crg)"/><rect class="b" style="--i:3" x="158" y="138" width="30" height="112" rx="7" fill="url(#crg)"/><rect class="b" style="--i:4" x="202" y="120" width="30" height="130" rx="7" fill="url(#crg)"/><rect class="b" style="--i:5" x="246" y="126" width="30" height="124" rx="7" fill="url(#crg)"/><rect class="b" style="--i:6" x="290" y="86" width="30" height="164" rx="7" fill="url(#crg)"/><rect class="b" style="--i:7" x="334" y="102" width="30" height="148" rx="7" fill="url(#crg)"/><rect class="b" style="--i:8" x="378" y="68" width="30" height="182" rx="7" fill="url(#crg)"/><rect class="b" style="--i:9" x="422" y="80" width="30" height="170" rx="7" fill="url(#crg)"/><rect class="b" style="--i:10" x="466" y="44" width="30" height="206" rx="7" fill="url(#crg)"/><rect class="b f" style="--i:11" x="511" y="56" width="28" height="193" rx="7" fill="none" stroke="url(#crs)" stroke-width="2" stroke-dasharray="5 6"/><rect class="b f" style="--i:12" x="555" y="26" width="28" height="223" rx="7" fill="none" stroke="url(#crs)" stroke-width="2" stroke-dasharray="5 6"/>
+  <path class="tr" d="M41 176 L85 150 L129 158 L173 124 L217 106 L261 112 L305 72 L349 88 L393 54 L437 66 L481 30 L525 42 L569 11" pathLength="1"/>
+  <circle class="dot" cx="569" cy="11" r="6"/>
 </svg></div>
     </div>
   </div>
