@@ -2250,7 +2250,7 @@ body:not([data-focus]) main>#perspectives{display:none}
       <div>
         <h2 class="lh" id="h-csr">Empowering lives, <span class="grad">beyond the work.</span></h2>
         <p class="lead">Driven by responsibility and compassion, Veracitiz is dedicated to empowering lives through education, empowerment and community support.</p>
-        <div class="cs-jump"><button type="button" class="btn go" id="csDeckOpen">Read this story <span>→</span></button><a class="btn line" href="#cs-stories" data-scroll="cs-stories">All initiatives</a></div>
+        <div class="cs-jump"><button type="button" class="btn go" id="csDeckOpen">Read this story <span>→</span></button><button type="button" class="btn line" data-scroll="cs-stories">All initiatives</button></div>
         <div class="cs-stats slim rv" id="csStats">
           <div><b class="grad" data-n="100" data-s="+">100+</b><span>children</span></div>
           <div><b class="grad" data-n="2" data-s="">2</b><span>schools</span></div>
@@ -3898,7 +3898,7 @@ if(list){
   let asked=false;const ask=()=>{if(!asked&&location.hash==='#careers'){asked=true;load()}};
   addEventListener('hashchange',ask);ask();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const t=$(b.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(!b)return;const t=$(b.dataset.scroll);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 }
 
 /* ---- single-page router: #leadership etc. open as views; other hashes scroll ---- */
