@@ -482,6 +482,97 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @keyframes micp{0%{box-shadow:0 0 0 0 rgba(227,38,45,.5)}70%{box-shadow:0 0 0 9px rgba(227,38,45,0)}100%{box-shadow:0 0 0 0 rgba(227,38,45,0)}}
 @media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 3px rgba(227,38,45,.3)}}
 .cform .mic{color:#9aa2bd}.cform .mic:hover{background:rgba(255,255,255,.1);color:#fff}.mic.on,.mic.on:hover,.cform .mic.on,.cform .mic.on:hover{background:#e3262d;color:#fff}
+/* ---- CSR page: interactive stories, counters and photo viewer ---- */
+#csr .lgrid.cs-top{align-items:center}
+.cs-jump{margin-top:22px}
+.cs-collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(300px,31vw,440px)}
+.cs-hp{all:unset;box-sizing:border-box;position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;background:#e4e8f4;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.cs-hp.a{grid-row:1/3}
+.cs-hp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cs-hp::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,12,40,.62))}
+.cs-hp span{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;color:#fff;font:600 14px/1.3 var(--display);text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cs-hp:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 55%,transparent)}.cs-hp:hover img{transform:scale(1.07)}
+.cs-hp:focus-visible,.cs-open:focus-visible,.cs-g:focus-visible,.cs-chips button:focus-visible,.cs-ar:focus-visible,.cs-th button:focus-visible,.cs-x:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+.cs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cs-stats>div{padding:22px 24px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left}
+.cs-stats b{display:block;font:600 clamp(34px,4vw,48px)/1.05 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cs-stats span{display:block;margin-top:6px;color:var(--mute);font-size:14.5px}
+.cs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cs-chips button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 14px var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.cs-chips button em{font-style:normal;font-weight:500;opacity:.7;margin-left:7px;font-size:12.5px}
+.cs-chips button:hover{border-color:var(--a1);color:var(--ink)}
+.cs-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cs-info{margin:0 0 16px;min-height:21px;font-size:14px;color:var(--mute)}
+.cs-grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:18px}
+.cs-card{position:relative;display:flex;flex-direction:column;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.cs-card[hidden]{display:none}
+.cs-card.pop{animation:khIn .5s cubic-bezier(.2,.7,.2,1) both}
+.cs-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--a1) 50%,transparent)}
+.cs-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e4e8f4}
+.cs-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cs-card:hover .cs-ph img{transform:scale(1.06)}
+.cs-tag{position:absolute;left:14px;top:14px;padding:4px 12px;border-radius:999px;background:linear-gradient(100deg,var(--a2),var(--a1));color:#fff;font:600 12px var(--body);letter-spacing:.02em}
+.cs-n{position:absolute;right:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:rgba(10,12,40,.72);color:#fff;font:600 12px var(--body)}
+.cs-b{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.cs-b h3{font-size:19px;line-height:1.25}
+.cs-b p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cs-open{all:unset;cursor:pointer;margin-top:auto;padding-top:6px;color:var(--a2);font:600 14.5px var(--body)}
+.cs-open span{display:inline-block;transition:transform .25s}.cs-card:hover .cs-open span{transform:translateX(5px)}
+.cs-open::after{content:"";position:absolute;inset:0;z-index:2}
+.cs-grid.all .cs-card:first-child{grid-column:span 2;flex-direction:row}
+.cs-grid.all .cs-card:first-child .cs-ph{flex:1.15;aspect-ratio:auto;min-height:300px}
+.cs-grid.all .cs-card:first-child .cs-b{flex:1;justify-content:center;padding:28px}
+.cs-grid.all .cs-card:first-child h3{font-size:24px}
+.cs-grid.all .cs-card:first-child .cs-open{margin-top:12px}
+.cs-grid.all .cs-card:first-child p{-webkit-line-clamp:5;font-size:15.5px}
+.cs-gal{columns:3 260px;column-gap:14px}
+.cs-g{all:unset;box-sizing:border-box;display:block;width:100%;margin:0 0 14px;break-inside:avoid;border-radius:20px;overflow:hidden;cursor:zoom-in;position:relative;border:1px solid var(--line);box-shadow:var(--shadow);background:#e4e8f4}
+.cs-g[hidden]{display:none}
+.cs-g.pop{animation:khIn .5s cubic-bezier(.2,.7,.2,1) both}
+.cs-g img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cs-g::after{content:"+";position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--a2);display:grid;place-items:center;font:600 22px/1 var(--body);opacity:0;transform:scale(.8);transition:.25s}
+.cs-g:hover img{transform:scale(1.05)}.cs-g:hover::after{opacity:1;transform:none}
+.cs-moreg{display:flex;justify-content:center;margin-top:10px}
+.cs-moreg[hidden]{display:none}
+/* story pop-up */
+.csdlg{border:0;padding:0;border-radius:26px;width:min(1080px,calc(100vw - 24px));max-width:none;height:min(86vh,700px);background:var(--bg2);color:var(--ink);box-shadow:0 40px 90px -30px rgba(10,12,40,.6);overflow:hidden}
+.csdlg[open]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);animation:bioIn .32s cubic-bezier(.2,.7,.2,1)}
+.csdlg::backdrop,.cslb::backdrop{background:rgba(20,23,63,.6);backdrop-filter:blur(4px)}
+.csdlg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:4px 0 0;background:linear-gradient(90deg,var(--a2),var(--a1) 55%,var(--a3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:30}
+.cs-x{position:absolute;right:14px;top:16px;z-index:31;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:background .25s,border-color .25s}
+.cs-x:hover{border-color:var(--a1);background:var(--bg)}
+.cs-stage{display:flex;flex-direction:column;min-height:0;background:#e9edf7}
+.cs-main{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.cs-main img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:opacity .25s ease}
+.cs-main img.sw{opacity:0}
+.cs-ar{all:unset;box-sizing:border-box;position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--a2);display:grid;place-items:center;font:600 26px/1 var(--body);cursor:pointer;box-shadow:0 10px 24px -10px rgba(10,12,40,.5);transition:transform .25s,opacity .25s}
+.cs-ar.l{left:14px}.cs-ar.r{right:14px}.cs-ar:hover{transform:scale(1.08)}.cs-ar[hidden]{display:none}
+.cs-cnt{position:absolute;left:14px;bottom:12px;padding:3px 11px;border-radius:999px;background:rgba(10,12,40,.72);color:#fff;font:600 12.5px var(--body)}
+.cs-th{display:flex;gap:8px;padding:10px 14px 14px;overflow-x:auto;flex:none;background:#e9edf7}
+.cs-th button{all:unset;box-sizing:border-box;flex:none;width:64px;height:48px;border-radius:12px;overflow:hidden;cursor:pointer;border:2px solid transparent;opacity:.65;transition:opacity .25s,border-color .25s}
+.cs-th button img{width:100%;height:100%;object-fit:cover;display:block}
+.cs-th button[aria-current=true]{border-color:var(--a1);opacity:1}.cs-th button:hover{opacity:1}
+.cs-th:empty{display:none}
+.cs-side{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cs-sb{flex:1;min-height:0;overflow:auto;padding:30px 28px 18px;display:grid;gap:12px;align-content:start}
+.cs-tg{justify-self:start;padding:4px 12px;border-radius:999px;background:var(--soft1,rgba(42,168,224,.15));color:var(--a2);font:600 12.5px var(--body)}
+.cs-sb h3{font-size:clamp(20px,2.2vw,26px);line-height:1.2;padding-right:44px}
+.cs-sub{margin:0;color:var(--a2);font-size:14px;font-weight:600}
+.cs-tx{display:grid;gap:12px}.cs-tx p{margin:0;color:var(--mute);font-size:15px;line-height:1.7}
+.cs-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card);flex:none}
+.cs-nav .btn{min-height:40px;padding:0 16px;font-size:14px}.cs-nav span{font-size:13px;color:var(--mute);white-space:nowrap}
+/* photo viewer */
+.cslb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(10,12,40,.94);color:#fff}
+.cslb[open]{display:grid;place-items:center;animation:bioFade .25s ease}
+.cslb figure{margin:0;display:grid;gap:12px;justify-items:center;max-width:calc(100vw - 150px)}
+.cslb img{max-width:100%;max-height:calc(100dvh - 120px);width:auto;height:auto;border-radius:14px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.cslb figcaption{font-size:14px;color:#cdd3f3;text-align:center}
+.cslb .cs-x{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}.cslb .cs-x:hover{background:rgba(255,255,255,.28)}
+.cslb .cs-cnt{left:50%;transform:translateX(-50%);bottom:18px}
+@media(prefers-reduced-motion:reduce){.cs-card.pop,.cs-g.pop,.csdlg[open],.cslb[open]{animation:none}.cs-hp img,.cs-ph img,.cs-g img,.cs-main img{transition:none}}
+@media(max-width:1000px){.cs-collage{height:clamp(280px,48vw,380px)}.cs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cs-grid.all .cs-card:first-child{flex-direction:column}.cs-grid.all .cs-card:first-child .cs-ph{aspect-ratio:4/3;min-height:0}.cs-grid.all .cs-card:first-child .cs-b{padding:20px 22px 22px}.cs-grid.all .cs-card:first-child h3{font-size:19px}.cs-grid.all .cs-card:first-child p{-webkit-line-clamp:3;font-size:14.5px}}
+@media(max-width:760px){.csdlg{height:min(92dvh,760px)}.csdlg[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr)}.cs-sb{padding:20px 18px 12px}.cs-nav{padding:10px 12px}.cs-nav .btn{padding:0 12px}.cslb figure{max-width:calc(100vw - 24px)}.cslb .cs-ar{top:auto;bottom:14px;margin:0}.cslb .cs-ar.l{left:14px}.cslb .cs-ar.r{right:14px}}
+@media(max-width:560px){.cs-grid{grid-template-columns:minmax(0,1fr)!important}.cs-gal{columns:2 150px;column-gap:10px}.cs-g{margin-bottom:10px;border-radius:16px}.cs-collage{grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr}.cs-hp.a{grid-column:1/3;grid-row:1}.cs-stats>div{padding:16px 16px}}
 /* ---- Knowledge Hub (company view): course-player layout. The video plays on the page, the playlist sits beside it ---- */
 @keyframes khIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
 .kp-kpi{position:relative;width:440px;max-width:100%;padding:18px 22px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -2131,37 +2222,69 @@ body:not([data-focus]) main>#perspectives{display:none}
 <section class="band lhero" aria-labelledby="h-csr">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a><span aria-hidden="true">/</span><a href="#company">Company</a><span aria-hidden="true">/</span><span aria-current="page">CSR</span></nav>
-    <div class="lgrid lstack">
+    <div class="lgrid cs-top">
       <div>
         <h2 class="lh" id="h-csr">Empowering lives, <span class="grad">beyond the work.</span></h2>
-        <p class="lead">Driven by responsibility and compassion, Veracitiz supports communities through education, empowerment and community support.</p>
+        <p class="lead">Driven by responsibility and compassion, Veracitiz is dedicated to empowering lives through education, empowerment and community support.</p>
+        <div class="cs-jump"><a class="btn go" href="#cs-stories" data-scroll="cs-stories">Explore our initiatives <span>→</span></a></div>
       </div>
-      <div class="lfacts rv" aria-label="CSR impact">
-        <div><b>100+</b><span>children impacted</span></div>
-        <div><b>2</b><span>schools supported</span></div>
-        <div><b>5</b><span>major initiatives</span></div>
-        <div><b>5+</b><span>years of impact</span></div>
-      </div>
+      <div class="cs-collage rv"><button type="button" class="cs-hp a" data-story="0" aria-label="Read the story: School Starter Kit Distribution"><img src="../assets/csr/kits-1.jpg" alt="Students and volunteers with new school kits at Asmita Special School" width="1280" height="960" decoding="async"><span>School Starter Kit Distribution</span></button><button type="button" class="cs-hp b" data-story="2" aria-label="Read the story: Digital Empowerment"><img src="../assets/csr/digital-1.jpg" alt="Students working on the new computers" width="1400" height="726" decoding="async"><span>Digital Empowerment</span></button><button type="button" class="cs-hp c" data-story="3" aria-label="Read the story: Child Vision Foundation"><img src="../assets/csr/partner-1.jpg" alt="A hand-over with the Child Vision Foundation team" width="800" height="600" decoding="async"><span>Child Vision Foundation</span></button></div>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="h-init" style="padding-top:0">
+<section class="band" aria-label="CSR impact in numbers" style="padding-top:0">
   <div class="wrap">
-    <figure class="vphoto rv"><img src="../assets/csr-school-starter-kits.jpg" alt="Veracitiz team members with students holding their new school bags" width="1280" height="960" loading="lazy" decoding="async"><figcaption><b>School Starter Kit Distribution.</b> School bags and stationery for students.</figcaption></figure>
-    <div class="sec-head rv">
-      <h2 id="h-init">Our <span class="grad">initiatives</span></h2>
-      <p class="lead">Five programmes across education, empowerment, digital literacy and health awareness.</p>
-    </div>
-    <div class="vgrid">
-      <article class="vcard rv"><span class="tag">Education</span><h3>School Starter Kit Distribution</h3><p>Distributing school kits (bags and stationery) to students.</p></article>
-      <article class="vcard rv"><span class="tag">Empowerment</span><h3>Support for Special Needs Education</h3><p>Toys and learning materials for children with special needs.</p></article>
-      <article class="vcard rv"><span class="tag">Digital literacy</span><h3>Digital Empowerment Initiative</h3><p>Computer systems donated to Asmita Special School to set up a digital learning corner for students with special needs.</p></article>
-      <article class="vcard rv"><span class="tag">Education</span><h3>Child Vision Foundation Partnership</h3><p>Supporting Child Vision Foundation's education projects with resources for schools across grades.</p></article>
-      <article class="vcard rv"><span class="tag">Health awareness</span><h3>One Week for Nation Documentary</h3><p>Sponsored and financed with Swayam Talk: a documentary on the importance of medical care for people in remote places.</p></article>
+    <div class="cs-stats rv" id="csStats">
+      <div><b class="grad" data-n="100" data-s="+">100+</b><span>children impacted</span></div>
+      <div><b class="grad" data-n="2" data-s="">2</b><span>schools supported</span></div>
+      <div><b class="grad" data-n="5" data-s="">5</b><span>major initiatives</span></div>
+      <div><b class="grad" data-n="5" data-s="+">5+</b><span>years of impact</span></div>
     </div>
   </div>
 </section>
+
+<section class="band" id="cs-stories" aria-labelledby="h-init" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="h-init">Our <span class="grad">initiatives</span></h2>
+      <p class="lead">Five programmes across education, empowerment, digital literacy and health awareness. Open any story to read it and see the photos.</p>
+    </div>
+    <div class="cs-chips rv" id="csChips" role="group" aria-label="Filter initiatives"><button type="button" data-t="" aria-pressed="true">All<em>5</em></button><button type="button" data-t="Education" aria-pressed="false">Education<em>2</em></button><button type="button" data-t="Empowerment" aria-pressed="false">Empowerment<em>1</em></button><button type="button" data-t="Digital literacy" aria-pressed="false">Digital literacy<em>1</em></button><button type="button" data-t="Health awareness" aria-pressed="false">Health awareness<em>1</em></button></div>
+    <p class="cs-info" id="csInfo" aria-live="polite"></p>
+    <div class="cs-grid" id="csGrid"><article class="cs-card rv" data-tag="Education"><div class="cs-ph"><img src="../assets/csr/kits-1.jpg" alt="Students and volunteers with new school kits at Asmita Special School" width="1280" height="960" loading="lazy" decoding="async"><span class="cs-tag">Education</span><span class="cs-n">4 photos</span></div><div class="cs-b"><h3>School Starter Kit Distribution</h3><p>Distributed essential school kits, including bags and stationery, so students have everything they need for a successful academic year.</p><button type="button" class="cs-open" data-story="0">Read the story <span aria-hidden="true">→</span></button></div></article><article class="cs-card rv" data-tag="Empowerment"><div class="cs-ph"><img src="../assets/csr/learning-1.jpg" alt="Students holding boxes of learning material with school staff" width="720" height="1280" loading="lazy" decoding="async"><span class="cs-tag">Empowerment</span><span class="cs-n">4 photos</span></div><div class="cs-b"><h3>Support for Special Needs Education</h3><p>Provided toys and learning materials for children with special needs, to help them develop their abilities and take part in educational activities.</p><button type="button" class="cs-open" data-story="1">Read the story <span aria-hidden="true">→</span></button></div></article><article class="cs-card rv" data-tag="Digital literacy"><div class="cs-ph"><img src="../assets/csr/digital-1.jpg" alt="Students working on the new computers" width="1400" height="726" loading="lazy" decoding="async"><span class="cs-tag">Digital literacy</span><span class="cs-n">4 photos</span></div><div class="cs-b"><h3>Digital Empowerment Initiative</h3><p>Donated computer systems to Asmita Special School to set up a digital learning corner for students with special needs.</p><button type="button" class="cs-open" data-story="2">Read the story <span aria-hidden="true">→</span></button></div></article><article class="cs-card rv" data-tag="Education"><div class="cs-ph"><img src="../assets/csr/partner-1.jpg" alt="A hand-over with the Child Vision Foundation team" width="800" height="600" loading="lazy" decoding="async"><span class="cs-tag">Education</span><span class="cs-n">2 photos</span></div><div class="cs-b"><h3>Child Vision Foundation Partnership</h3><p>Supporting educational projects by providing resources to schools across various grades, so children can continue their education without obstacles.</p><button type="button" class="cs-open" data-story="3">Read the story <span aria-hidden="true">→</span></button></div></article><article class="cs-card rv" data-tag="Health awareness"><div class="cs-ph"><img src="../assets/csr/doc-1.jpg" alt="Group photo for the One Week for Nation project" width="1280" height="853" loading="lazy" decoding="async"><span class="cs-tag">Health awareness</span><span class="cs-n">3 photos</span></div><div class="cs-b"><h3>One Week for Nation Documentary</h3><p>Veracitiz, along with Swayam Talk, sponsored and financed the entire documentary, which educates people in remote places about the importance of medical care.</p><button type="button" class="cs-open" data-story="4">Read the story <span aria-hidden="true">→</span></button></div></article></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-gal" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 id="h-gal">Our CSR journey <span class="grad">in pictures.</span></h2>
+      <p class="lead">Moments from our visits, hand-overs and partnerships. Tap a photo to view it larger.</p>
+    </div>
+    <div class="cs-gal rv" id="csGal"><button type="button" class="cs-g" data-g="0" aria-label="Open photo: Students and volunteers with new school kits at Asmita Special School"><img src="../assets/csr/kits-1.jpg" alt="Students and volunteers with new school kits at Asmita Special School" width="1280" height="960" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="1" aria-label="Open photo: Volunteers and students together in the school corridor"><img src="../assets/csr/kits-2.jpg" alt="Volunteers and students together in the school corridor" width="960" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="2" aria-label="Open photo: Volunteers and school staff after the kit distribution"><img src="../assets/csr/kits-4.jpg" alt="Volunteers and school staff after the kit distribution" width="960" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="3" aria-label="Open photo: A student receiving a box of learning material from a volunteer"><img src="../assets/csr/learning-4.jpg" alt="A student receiving a box of learning material from a volunteer" width="707" height="579" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="4" aria-label="Open photo: Boxes of learning material being handed to students"><img src="../assets/csr/learning-3.jpg" alt="Boxes of learning material being handed to students" width="720" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="5" aria-label="Open photo: Students holding boxes of learning material with school staff"><img src="../assets/csr/learning-1.jpg" alt="Students holding boxes of learning material with school staff" width="720" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="6" aria-label="Open photo: A volunteer handing out learning material to students"><img src="../assets/csr/learning-2.jpg" alt="A volunteer handing out learning material to students" width="720" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="7" aria-label="Open photo: A stage event at Asmita Special School"><img src="../assets/csr/event-1.jpg" alt="A stage event at Asmita Special School" width="1400" height="787" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="8" aria-label="Open photo: A hand-over with the Child Vision Foundation team"><img src="../assets/csr/partner-1.jpg" alt="A hand-over with the Child Vision Foundation team" width="800" height="600" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="9" aria-label="Open photo: A hand-over moment for the One Week for Nation project"><img src="../assets/csr/doc-2.jpg" alt="A hand-over moment for the One Week for Nation project" width="1280" height="853" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="10" aria-label="Open photo: Group photo for the One Week for Nation project"><img src="../assets/csr/doc-1.jpg" alt="Group photo for the One Week for Nation project" width="1280" height="853" loading="lazy" decoding="async"></button><button type="button" class="cs-g" data-g="11" aria-label="Open photo: A group photo at a community event"><img src="../assets/csr/event-2.jpg" alt="A group photo at a community event" width="1400" height="940" loading="lazy" decoding="async"></button><button type="button" class="cs-g more" data-g="12" aria-label="Open photo: A volunteer and a student with a school bag" hidden><img src="../assets/csr/kits-3.jpg" alt="A volunteer and a student with a school bag" width="960" height="1280" loading="lazy" decoding="async"></button><button type="button" class="cs-g more" data-g="13" aria-label="Open photo: Students working on the new computers" hidden><img src="../assets/csr/digital-1.jpg" alt="Students working on the new computers" width="1400" height="726" loading="lazy" decoding="async"></button><button type="button" class="cs-g more" data-g="14" aria-label="Open photo: Computer workstations set up in the digital learning corner" hidden><img src="../assets/csr/digital-2.jpg" alt="Computer workstations set up in the digital learning corner" width="1400" height="823" loading="lazy" decoding="async"></button><button type="button" class="cs-g more" data-g="15" aria-label="Open photo: New computer systems being unpacked" hidden><img src="../assets/csr/digital-3.jpg" alt="New computer systems being unpacked" width="1400" height="766" loading="lazy" decoding="async"></button><button type="button" class="cs-g more" data-g="16" aria-label="Open photo: A computer workstation at the school" hidden><img src="../assets/csr/digital-4.jpg" alt="A computer workstation at the school" width="1097" height="1278" loading="lazy" decoding="async"></button></div>
+    <div class="cs-moreg"><button type="button" class="btn line" id="csMore">Show all 17 photos</button></div>
+  </div>
+</section>
+
+<dialog class="csdlg" id="csDlg" aria-labelledby="csT">
+  <button type="button" class="cs-x" id="csX" aria-label="Close story">×</button>
+  <div class="cs-stage">
+    <div class="cs-main"><img id="csImg" alt="" width="1280" height="960"><button type="button" class="cs-ar l" id="csPrevI" aria-label="Previous photo">‹</button><button type="button" class="cs-ar r" id="csNextI" aria-label="Next photo">›</button><span class="cs-cnt" id="csCnt" aria-live="polite"></span></div>
+    <div class="cs-th" id="csTh" role="group" aria-label="Photos"></div>
+  </div>
+  <div class="cs-side">
+    <div class="cs-sb"><span class="cs-tg" id="csTg"></span><h3 id="csT"></h3><p class="cs-sub" id="csSub"></p><div class="cs-tx" id="csTx"></div></div>
+    <div class="cs-nav"><button type="button" class="btn line" id="csPrevS">‹ Previous story</button><span id="csPos"></span><button type="button" class="btn go" id="csNextS">Next story ›</button></div>
+  </div>
+</dialog>
+<dialog class="cslb" id="csLb" aria-label="Photo viewer">
+  <button type="button" class="cs-x" id="lbX" aria-label="Close photo">×</button>
+  <button type="button" class="cs-ar l" id="lbPrev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="cs-ar r" id="lbNext" aria-label="Next photo">›</button>
+  <span class="cs-cnt" id="lbCnt" aria-live="polite"></span>
+</dialog>
 </div>
 
 <!-- 13. CTA -->
@@ -3399,6 +3522,61 @@ const tab=n=>{[1,2].forEach(i=>{$('kpTab'+i).setAttribute('aria-selected',String
 $('kpMoreD').addEventListener('click',()=>{const d=$('kpD'),b=$('kpMoreD'),open=d.classList.toggle('clamp')===false;b.textContent=open?'Show less':'Show more'});
 $('kpCopy').addEventListener('click',async()=>{if(!curId)return;const u=new URL(location.href);u.searchParams.set('v',curId);u.hash='#knowledge-hub';const b=$('kpCopy');try{await navigator.clipboard.writeText(u.toString());b.textContent='Link copied'}catch(_){b.textContent='Copy not allowed here'}setTimeout(()=>{b.textContent='Copy link'},1800)});
 }
+
+/* ---- CSR page: filter the initiatives, open a story with its photos, count up the numbers, view the gallery ---- */
+(function(){
+const ST=[{"id": "kits", "tag": "Education", "t": "School Starter Kit Distribution", "sub": "Asmita Special School", "d": "Distributed essential school kits, including bags and stationery, so students have everything they need for a successful academic year.", "p": ["We continue to support the students of Asmita Special School because we are committed to enhancing their educational development and encouraging them to fulfil their wishes in life.", "When the students returned from their summer holidays, they were surprised with an educational package. We were delighted to see their excitement and enthusiasm. The kits were carefully designed and customised for the students' different grade levels.", "We also granted their special request for PT and school uniforms, which they are eager to wear soon. Our volunteers could not take their eyes off the joyful faces as the students expressed their happiness in their own special ways.", "Every time we visit, they teach us to see life from a different perspective, and they are looking forward to the next phase of learning."], "im": ["kits-1", "kits-2", "kits-3", "kits-4"]}, {"id": "school", "tag": "Empowerment", "t": "Support for Special Needs Education", "sub": "Shivshankar Shikshan Sanstha Asmita Special School", "d": "Provided toys and learning materials for children with special needs, to help them develop their abilities and take part in educational activities.", "p": ["As a continued effort towards social responsibility, we supported a school for children with special needs, the Shivshankar Shikshan Sanstha Asmita Special School, with the necessities and learning materials required for their development.", "The school needed toys and learning materials to help children with special needs develop their abilities and take part in educational activities.", "This CSR work has always been a meaningful step towards fulfilling Veracitiz's commitment to giving back to society."], "im": ["learning-1", "learning-2", "learning-3", "learning-4"]}, {"id": "comp", "tag": "Digital literacy", "t": "Digital Empowerment Initiative", "sub": "Shivshankar Shikshan Sanstha Asmita Special School", "d": "Donated computer systems to Asmita Special School to set up a digital learning corner for students with special needs.", "p": ["To bridge the digital divide, Veracitiz donated complete computer systems to the Shivshankar Shikshan Sanstha Asmita Special School.", "This initiative introduces students to modern technology and gives them access to educational software that supports specialised learning. By setting up this infrastructure, we hope to empower these children with the skills needed in the digital age."], "im": ["digital-1", "digital-2", "digital-3", "digital-4"]}, {"id": "child", "tag": "Education", "t": "Child Vision Foundation Partnership", "sub": "Supporting education across grades", "d": "Supporting educational projects by providing resources to schools across various grades, so children can continue their education without obstacles.", "p": ["Veracitiz Solutions Pvt Ltd is firmly committed to helping children, giving them the resources they seek and promoting a better future for them. We approached the Child Vision Foundation team, which supports educational projects, and learned about their needs and challenges.", "As part of this effort, we offered support to schools for the education of children across various grades, so that they can continue their education without obstacles or gaps in their studies.", "The activity encouraged the children and improved the schools' resources. It promoted the value of education and social responsibility and established the organisation's commitment to the community."], "im": ["partner-1", "event-1"]}, {"id": "doc", "tag": "Health awareness", "t": "One Week for Nation Documentary", "sub": "With Swayam Talk", "d": "Veracitiz, along with Swayam Talk, sponsored and financed the entire documentary, which educates people in remote places about the importance of medical care.", "p": ["Veracitiz, along with Swayam Talk, sponsored the project 'One Week for Nation' and financed the entire documentary, which focused on educating people from remote places about the importance of medical care.", "This initiative aimed to bridge the healthcare awareness gap in underserved communities."], "im": ["doc-1", "doc-2", "event-2"]}],IM={"kits-1": [1280, 960, "Students and volunteers with new school kits at Asmita Special School"], "kits-2": [960, 1280, "Volunteers and students together in the school corridor"], "kits-3": [960, 1280, "A volunteer and a student with a school bag"], "kits-4": [960, 1280, "Volunteers and school staff after the kit distribution"], "learning-1": [720, 1280, "Students holding boxes of learning material with school staff"], "learning-2": [720, 1280, "A volunteer handing out learning material to students"], "learning-3": [720, 1280, "Boxes of learning material being handed to students"], "learning-4": [707, 579, "A student receiving a box of learning material from a volunteer"], "digital-1": [1400, 726, "Students working on the new computers"], "digital-2": [1400, 823, "Computer workstations set up in the digital learning corner"], "digital-3": [1400, 766, "New computer systems being unpacked"], "digital-4": [1097, 1278, "A computer workstation at the school"], "partner-1": [800, 600, "A hand-over with the Child Vision Foundation team"], "event-1": [1400, 787, "A stage event at Asmita Special School"], "event-2": [1400, 940, "A group photo at a community event"], "doc-1": [1280, 853, "Group photo for the One Week for Nation project"], "doc-2": [1280, 853, "A hand-over moment for the One Week for Nation project"]},GAL=["kits-1", "kits-2", "kits-4", "learning-4", "learning-3", "learning-1", "learning-2", "event-1", "partner-1", "doc-2", "doc-1", "event-2", "kits-3", "digital-1", "digital-2", "digital-3", "digital-4"];
+const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const src=k=>'../assets/csr/'+k+'.jpg';
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const root=document.getElementById('csr');if(!root)return;
+const base=document.querySelector('#csGrid .cs-card img');const prefix=(base&&base.getAttribute('src').indexOf('../')===0)?'../assets/csr/':'assets/csr/';
+const S=k=>prefix+k+'.jpg';
+/* filter */
+const grid=$('csGrid'),chips=$('csChips'),info=$('csInfo'),cards=[...grid.querySelectorAll('.cs-card')];let tag='';
+function apply(){let n=0;cards.forEach(c=>{const on=!tag||c.dataset.tag===tag;if(on){n++;if(c.hidden){c.hidden=false}c.classList.remove('pop');void c.offsetWidth;if(!reduce)c.classList.add('pop')}else c.hidden=true});
+  grid.classList.toggle('all',!tag);grid.style.setProperty('--c',String(Math.min(3,n)));
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===tag)));
+  info.textContent=tag?n+' initiative'+(n===1?'':'s')+' in '+tag:''}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;apply()});apply();
+/* story pop-up */
+const dlg=$('csDlg'),imgEl=$('csImg'),th=$('csTh');let si=0,ii=0,opener=null,tx0=0;
+function showImg(i,instant){const st=ST[si];ii=(i+st.im.length)%st.im.length;const k=st.im[ii],m=IM[k];
+  const set=()=>{imgEl.src=S(k);imgEl.alt=m[2];imgEl.width=m[0];imgEl.height=m[1];imgEl.classList.remove('sw')};
+  if(instant||reduce)set();else{imgEl.classList.add('sw');setTimeout(set,160)}
+  $('csCnt').textContent=(ii+1)+' / '+st.im.length;$('csPrevI').hidden=$('csNextI').hidden=st.im.length<2;
+  th.querySelectorAll('button').forEach((b,j)=>j===ii?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  const nx=new Image();nx.src=S(st.im[(ii+1)%st.im.length])}
+function fill(i){si=(i+ST.length)%ST.length;const st=ST[si];
+  $('csTg').textContent=st.tag;$('csT').textContent=st.t;$('csSub').textContent=st.sub;
+  const tx=$('csTx');tx.textContent='';st.p.forEach(t=>tx.append(mk('p','',t)));$('csTx').parentElement.scrollTop=0;
+  th.textContent='';if(st.im.length>1)st.im.forEach((k,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(j+1));const im=document.createElement('img');im.src=S(k);im.alt='';im.loading='lazy';b.append(im);b.addEventListener('click',()=>showImg(j));th.append(b)});
+  $('csPos').textContent='Story '+(si+1)+' of '+ST.length;showImg(0,true)}
+function openStory(i,from){opener=from||document.activeElement;fill(i);if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}}
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';if(opener&&document.contains(opener))try{opener.focus({preventScroll:true})}catch(_){}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('csX').addEventListener('click',()=>dlg.close());
+$('csPrevI').addEventListener('click',()=>showImg(ii-1));$('csNextI').addEventListener('click',()=>showImg(ii+1));
+$('csPrevS').addEventListener('click',()=>fill(si-1));$('csNextS').addEventListener('click',()=>fill(si+1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showImg(ii-1)}else if(e.key==='ArrowRight'){e.preventDefault();showImg(ii+1)}});
+const st0=$('csImg').parentElement;st0.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});st0.addEventListener('touchend',e=>{const d=tx0-e.changedTouches[0].clientX;if(Math.abs(d)>50)showImg(ii+(d>0?1:-1))},{passive:true});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-story]');if(b)openStory(+b.dataset.story,b)});
+/* gallery + viewer */
+const lb=$('csLb'),lbImg=$('lbImg');let gi=0,gOpen=null,lx0=0;
+function lbShow(i){gi=(i+GAL.length)%GAL.length;const k=GAL[gi],m=IM[k];lbImg.src=S(k);lbImg.alt=m[2];$('lbCap').textContent=m[2];$('lbCnt').textContent=(gi+1)+' / '+GAL.length;const nx=new Image();nx.src=S(GAL[(gi+1)%GAL.length])}
+function lbOpen(i,from){gOpen=from||document.activeElement;lbShow(i);if(!lb.open){lb.showModal();document.documentElement.style.overflow='hidden'}}
+lb.addEventListener('close',()=>{document.documentElement.style.overflow='';if(gOpen&&document.contains(gOpen))try{gOpen.focus({preventScroll:true})}catch(_){}});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});$('lbX').addEventListener('click',()=>lb.close());
+$('lbPrev').addEventListener('click',()=>lbShow(gi-1));$('lbNext').addEventListener('click',()=>lbShow(gi+1));
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();lbShow(gi-1)}else if(e.key==='ArrowRight'){e.preventDefault();lbShow(gi+1)}});
+lb.addEventListener('touchstart',e=>{lx0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{const d=lx0-e.changedTouches[0].clientX;if(Math.abs(d)>50)lbShow(gi+(d>0?1:-1))},{passive:true});
+$('csGal').addEventListener('click',e=>{const b=e.target.closest('.cs-g');if(b)lbOpen(+b.dataset.g,b)});
+$('csMore').addEventListener('click',()=>{document.querySelectorAll('#csGal .cs-g.more').forEach((b,i)=>{b.hidden=false;if(!reduce){b.classList.add('pop');b.style.animationDelay=i*60+'ms'}});$('csMore').parentElement.hidden=true});
+/* numbers count up once, when they come into view */
+const stats=$('csStats');let counted=false;
+function count(){if(counted)return;counted=true;const bs=[...stats.querySelectorAll('b[data-n]')];if(reduce)return;const t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3);bs.forEach(b=>b.textContent=Math.round(+b.dataset.n*e)+b.dataset.s);if(k<1)requestAnimationFrame(f)})(t0)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&stats.offsetParent!==null){count();io.disconnect()}},{threshold:.4});io.observe(stats)}
+})();
 
 /* ---- leadership view ---- */
 {
