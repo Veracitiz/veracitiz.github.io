@@ -3380,7 +3380,7 @@ function xClose(){if(xp.hidden)return;const old=X;if(old){clearTimeout(old.pollT
 const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({chat_id:st.chatId,token:st.token},a))}).then(async r=>({r,j:await r.json().catch(()=>null)}));
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
 function xHuman(st,name){if(st.human)return;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
-function xEnded(st){clearTimeout(st.pollT);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
+function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
 function xLiveMsg(st,m,agent){
   const who=(txt)=>{const n=document.createElement('small');n.textContent=agent||'Veracitiz';return n};
   if(m.sender==='system'&&m.kind==='offer'){xHuman(st,agent);const d=xMk('agent offer');const p=document.createElement('p');p.textContent=m.text;
