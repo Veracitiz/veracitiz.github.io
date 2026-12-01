@@ -3383,27 +3383,29 @@ const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'appl
 function xEnd(st){if(!st||!st.chatId||st.ended)return;st.ended=true;try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'end',chat_id:st.chatId,token:st.token})}).catch(()=>{})}catch(_){}}
 addEventListener('pagehide',()=>xEnd(X));
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
-function xHuman(st,name){if(st.human)return;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
+function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
 function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
 function xLiveMsg(st,m,agent){
   const who=(txt)=>{const n=document.createElement('small');n.textContent=agent||'Veracitiz';return n};
-  if(m.sender==='system'&&m.kind==='offer'){xHuman(st,agent);const d=xMk('agent offer');const p=document.createElement('p');p.textContent=m.text;
+  if(m.sender==='system'&&m.kind==='offer'){xHuman(st,agent);st.choice=null;const d=xMk('agent offer');const p=document.createElement('p');p.textContent=m.text;
     const row=document.createElement('div');row.className='xo';const bc=document.createElement('button');bc.type='button';bc.className='btn go';bc.textContent='Chat';const bp=document.createElement('button');bp.type='button';bp.className='btn line';bp.textContent='Call';row.append(bc,bp);d.append(who(),p,row);xM.append(d);
     const pick=async ch=>{bc.disabled=bp.disabled=true;
       try{const {r,j}=await xLiveCall({action:'choose',choice:ch},st);if(X!==st)return;
-        if(r.ok&&j&&j.ok){if(ch==='call'&&j.call){const tel=/^[6-9]\d{9}$/.test(j.call)?'+91'+j.call:j.call;const c=xMk('agent');const t=document.createElement('p');t.append(document.createTextNode('You can call us on '));const a=document.createElement('a');a.href='tel:'+tel;a.textContent=j.call;t.append(a,document.createTextNode('.'));c.append(who(),t);xM.append(c);xScroll();location.href='tel:'+tel}
+        if(r.ok&&j&&j.ok){st.choice=ch;if(ch==='call'&&j.call){const tel=/^[6-9]\d{9}$/.test(j.call)?'+91'+j.call:j.call;const c=xMk('agent');const t=document.createElement('p');t.append(document.createTextNode('You can call us on '));const a=document.createElement('a');a.href='tel:'+tel;a.textContent=j.call;t.append(a,document.createTextNode('.'));c.append(who(),t);xM.append(c);xScroll();location.href='tel:'+tel}
           else if(ch==='chat'){xM.append(xMk('note','You chose to chat. Type your message below.'));xScroll();xI.focus({preventScroll:true})}return}}catch(_){}
       if(X===st){bc.disabled=bp.disabled=false;xM.append(xMk('bot err','Sorry, that did not go through. Please try again.'));xScroll()}};
     bc.addEventListener('click',()=>pick('chat'));bp.addEventListener('click',()=>pick('call'));return}
   if(m.sender==='agent'){xHuman(st,agent);const d=xMk('agent');const p=document.createElement('p');p.textContent=m.text;d.append(who(),p);xM.append(d)}}
 function xPoll(st){const tick=async()=>{if(X!==st||!st.chatId)return;
   try{const {r,j}=await xLiveCall({action:'poll',after:st.after},st);if(X!==st)return;
-    if(r.ok&&j&&j.ok){const nearEnd=xM.scrollHeight-xM.scrollTop-xM.clientHeight<90;(j.messages||[]).forEach(m=>{st.after=Math.max(st.after,m.id);xLiveMsg(st,m,j.agent)});if((j.messages||[]).length&&nearEnd)xScroll();
+    if(r.ok&&j&&j.ok){if(j.choice!==undefined)st.choice=j.choice;const nearEnd=xM.scrollHeight-xM.scrollTop-xM.clientHeight<90;(j.messages||[]).forEach(m=>{st.after=Math.max(st.after,m.id);xLiveMsg(st,m,j.agent)});if((j.messages||[]).length&&nearEnd)xScroll();
       if(j.status==='accepted')xHuman(st,j.agent);if(j.status==='closed'){xEnded(st);return}}
     else if(r.status===404){st.chatId=null;return}}catch(_){}
   st.pollT=setTimeout(tick,st.human?2000:3500)};
   st.pollT=setTimeout(tick,1500)}
-async function xSendHuman(st,text){st.busy=true;xI.value='';xM.append(xMk('me',text));xScroll();
+async function xSendHuman(st,text){
+  if(st.choice!=='chat'){xM.append(xMk('note',st.choice==='call'?'You chose to call. If you would rather chat, please ask for a new chat or call option.':'Please choose Chat or Call above first.'));xScroll();st.busy=false;xI.disabled=xB.disabled=false;return}
+  st.busy=true;xI.value='';xM.append(xMk('me',text));xScroll();
   try{const {r,j}=await xLiveCall({action:'send',text},st);if(X!==st)return;if(!(r.ok&&j&&j.ok))xM.append(xMk('bot err',(j&&typeof j.error==='string'&&j.error)||'Your message could not be sent. Please try again.'))}
   catch(_){if(X!==st)return;xM.append(xMk('bot err','Your message could not be sent. Please try again.'))}
   xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
