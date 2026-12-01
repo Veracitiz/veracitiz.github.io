@@ -755,9 +755,11 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.xp-t small i{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.2)}}
 .xp-x{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:border-color .25s,background .25s}
 .xp-x:hover{border-color:var(--a1);background:var(--bg)}
-.xp-enq{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 18px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px var(--body);text-align:left;cursor:pointer;flex:none;transition:background .25s}
-.xp-enq b{font-weight:600;color:var(--a2);white-space:nowrap}
-.xp-enq:hover{background:var(--soft1)}
+.xp-enq{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;width:100%;padding:10px 18px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px var(--body);text-align:left;flex:none}
+.xp-ea{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.xp-ea button{border:0;background:none;padding:2px 0;font:600 13.5px var(--body);color:var(--a2);white-space:nowrap;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
+.xp-ea button:hover,.xp-ea button:focus-visible{text-decoration-color:currentColor}
+.xp-ea button:disabled{opacity:.55;cursor:default}
 .xp-m{flex:1;min-height:0;overflow:auto;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:var(--card)}
 .xm{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;animation:in .3s both}
 .xm.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink);display:grid;gap:7px}
@@ -3039,7 +3041,7 @@ body:not([data-focus]) main>#perspectives{display:none}
 <div class="xp-scrim" id="xpScrim" hidden aria-hidden="true"></div>
 <div class="xp" id="xp" role="dialog" aria-label="Ask Veracitiz chat" hidden>
   <div class="xp-h"><span class="xp-av"><img src="../assets/vz-favicon.svg" alt="" width="24" height="24"></span><div class="xp-t"><b>Ask Veracitiz</b><small><i></i>Chat with our assistant</small></div><button type="button" class="xp-x" id="xpX" aria-label="Close chat">×</button></div>
-  <button type="button" class="xp-enq" id="xpEnq"><span>Want a person to reply?</span><b>Send an enquiry →</b></button>
+  <div class="xp-enq"><span>Want a person to reply?</span><div class="xp-ea"><button type="button" id="xpAgent">Talk to an agent</button><button type="button" id="xpEnq">Send an enquiry →</button></div></div>
   <div class="xp-m" id="xpM" role="log" aria-live="polite"></div>
   <div class="xp-s" id="xpS"></div>
   <form class="xp-f" id="xpF" autocomplete="off"><input id="xpI" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn go" type="submit" id="xpB">Send</button></form>
@@ -3450,6 +3452,24 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   if(human){st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true});return}
   if(!bad)st.hist.push({role:'user',content:text},{role:'assistant',content:reply});
   xM.append(xMk(bad?'bot err':'bot',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
+/* "Talk to an agent": a ready-made message goes to our team straight away (no checking), and the same accept, then chat or call, flow follows */
+const X_AGENT_MSG='I would like to talk to an agent.';
+async function xAgent(){const st=X;if(!st||st.busy)return;
+  if(st.human){xM.append(xMk('note','You are already connected with our team.'));xScroll();return}
+  if(st.agentAsked){xM.append(xMk('note','Our team has already been notified. Someone will join this chat shortly.'));xScroll();return}
+  st.busy=true;xI.disabled=xB.disabled=true;xS.textContent='';xM.append(xMk('me',X_AGENT_MSG));
+  const wait=xMk('bot wait');wait.setAttribute('aria-label','Contacting our team');wait.innerHTML='<i></i><i></i><i></i>';xM.append(wait);xScroll();
+  let ok=false,reply='';
+  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',agent_request:true,chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined})});
+    const j=await r.json().catch(()=>null);
+    if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
+    if(r.ok&&j&&j.ok&&j.human){wait.remove();xHuman(st,st.agent);st.busy=false;xI.disabled=xB.disabled=false;return}
+    if(r.ok&&j&&j.ok&&typeof j.reply==='string'){ok=true;reply=j.reply}
+    else reply=(j&&typeof j.error==='string'&&j.error)||'We could not reach our team just now. Please send an enquiry instead.'}
+  catch(_){reply='We could not reach our team just now. Please send an enquiry instead.'}
+  if(X!==st)return;wait.remove();
+  if(ok){st.agentAsked=true;st.hist.push({role:'user',content:X_AGENT_MSG},{role:'assistant',content:reply})}
+  xM.append(xMk(ok?'bot':'bot err',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
 function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.form)){const f=st.form.querySelector('input');if(f)f.focus();return}
   xS.textContent='';xM.append(xMk('bot','Happy to pass this to our team. Please share a few details and we will reply by email.'));
   const f=document.createElement('form');f.className='xq';f.noValidate=true;st.form=f;
@@ -3477,6 +3497,7 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
 xF.addEventListener('submit',e=>{e.preventDefault();xAsk(xI.value)});
 document.getElementById('xpX').addEventListener('click',xClose);
 document.getElementById('xpEnq').addEventListener('click',xEnquiry);
+document.getElementById('xpAgent').addEventListener('click',xAgent);
 xp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();xClose()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||a.closest('#xp'))return;
   if(/^\s*talk to an expert\b/i.test(a.textContent)){e.preventDefault();xOpen(a)}});
