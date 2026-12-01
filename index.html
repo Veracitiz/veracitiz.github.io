@@ -755,9 +755,25 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.xp-t small i{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.2)}}
 .xp-x{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:border-color .25s,background .25s}
 .xp-x:hover{border-color:var(--a1);background:var(--bg)}
-.xp-enq{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 18px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px var(--body);text-align:left;cursor:pointer;flex:none;transition:background .25s}
-.xp-enq b{font-weight:600;color:var(--a2);white-space:nowrap}
-.xp-enq:hover{background:var(--soft1)}
+.xp-enq{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:46px;padding:0 14px 0 18px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px var(--body);flex:none}
+.xp-lbl{white-space:nowrap}
+.xp-lbl .l-short{display:none}
+.xp-tabs{position:relative;display:flex;align-items:stretch;gap:16px;height:100%}
+.xp-tab{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0;border:0;background:none;font:600 13px var(--body);color:var(--mute);white-space:nowrap;cursor:pointer;transition:color .2s}
+.xp-tab b{font-weight:600}
+.xp-ic{display:inline-flex;align-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.xp-tab:hover .xp-ic,.xp-tab:focus-visible .xp-ic{transform:rotate(-8deg) scale(1.12)}
+.xp-tab.on,.xp-tab:hover,.xp-tab:focus-visible{color:var(--a2)}
+.xp-tab:focus-visible{outline:2px solid var(--a1);outline-offset:-4px;border-radius:6px}
+.xp-tab.done{color:#15803d;cursor:default}
+.xp-tab.done .xp-ic{transform:none}
+.xp-ul{position:absolute;bottom:-1px;left:var(--ux,0);width:var(--uw,0);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a1));transition:left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),background .3s;pointer-events:none}
+.xp-ul.ok{background:#22c55e}
+@media(prefers-reduced-motion:reduce){.xp-ul,.xp-ic,.xp-tab{transition:none}.xp-tab:hover .xp-ic{transform:none}}
+/* the chat box can be narrow: shorten the label first, then drop it and let the two options share the row */
+.xp{container-type:inline-size}
+@container (max-width:499px){.xp-lbl .l-long{display:none}.xp-lbl .l-short{display:inline}}
+@container (max-width:419px){.xp-lbl{display:none}.xp-tabs{flex:1;justify-content:space-between;gap:10px}.xp-enq{padding:0 16px}}
 .xp-m{flex:1;min-height:0;overflow:auto;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:var(--card)}
 .xm{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;animation:in .3s both}
 .xm.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink);display:grid;gap:7px}
@@ -790,6 +806,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 .xp-f .btn{min-height:44px;padding:0 20px;font-size:14.5px}
 .xp-f .btn:disabled,.xp-f input:disabled{opacity:.6;cursor:default}
 .xp-n{margin:0;padding:0 16px 12px;text-align:center;font-size:12px;color:var(--mute);flex:none;background:var(--card)}
+.xp-n.xp-c{margin-top:-8px;padding-bottom:10px;font-size:11.5px;line-height:1.4}
 .xp-n i{display:inline-block;width:4px;height:4px;margin:0 9px;border-radius:50%;background:currentColor;vertical-align:middle}
 .xq{align-self:stretch;max-width:100%;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);display:grid;gap:10px;animation:in .3s both}
 .xq label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -3038,11 +3055,19 @@ body:not([data-focus]) main>#perspectives{display:none}
 <div class="xp-scrim" id="xpScrim" hidden aria-hidden="true"></div>
 <div class="xp" id="xp" role="dialog" aria-label="Ask Veracitiz chat" hidden>
   <div class="xp-h"><span class="xp-av"><img src="assets/vz-favicon.svg" alt="" width="24" height="24"></span><div class="xp-t"><b>Ask Veracitiz</b><small><i></i>Chat with our assistant</small></div><button type="button" class="xp-x" id="xpX" aria-label="Close chat">×</button></div>
-  <button type="button" class="xp-enq" id="xpEnq"><span>Want a person to reply?</span><b>Send an enquiry →</b></button>
+  <div class="xp-enq" role="group" aria-label="Talk to a person">
+    <span class="xp-lbl"><span class="l-long">Want a person to reply?</span><span class="l-short">Want a person?</span></span>
+    <div class="xp-tabs" id="xpTabs">
+      <button type="button" class="xp-tab on" id="xpAgent"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg></span><b>Talk to an agent</b></button>
+      <button type="button" class="xp-tab" id="xpEnq"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><b>Send an enquiry</b></button>
+      <i class="xp-ul" id="xpUl" aria-hidden="true"></i>
+    </div>
+  </div>
   <div class="xp-m" id="xpM" role="log" aria-live="polite"></div>
   <div class="xp-s" id="xpS"></div>
   <form class="xp-f" id="xpF" autocomplete="off"><input id="xpI" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn go" type="submit" id="xpB">Send</button></form>
   <p class="xp-n">AI can make mistakes<i aria-hidden="true"></i>Powered by Veracitiz</p>
+  <p class="xp-n xp-c">Chats are saved and may be seen by our team, with basic visit info (pages viewed, time on site, country).</p>
 </div>
 <script>
 {
@@ -3353,6 +3378,28 @@ if(reviewSite&&!hidden&&!window.claude){
     if(!prevAt)prevAt=live;ok=true;render()}).catch(()=>{});
 }
 }
+/* ---- visit summary for the "Ask Veracitiz" chat. It stays in this page's memory (nothing is stored in the browser and nothing goes to another site);
+   a short summary is sent to our own chat server together with the visitor's chat messages, so the team can tell a genuine prospect from casual browsing.
+   It holds: seconds of real activity (tab visible and a recent mouse, key, scroll or touch), seconds on the page, number of clicks, what was clicked (button or link
+   names only, never anything typed), which views were opened, how far the page was scrolled, and browser/device basics. If the browser sends "Do Not Track",
+   only the counts and the device basics are sent. ---- */
+{
+const T0=Date.now(),dnt=navigator.doNotTrack==='1'||window.doNotTrack==='1';
+let active=0,lastIn=Date.now(),clicks=0,deepest=0;const labels=[],pages=[];
+const seen=()=>{lastIn=Date.now()};
+['mousemove','keydown','touchstart','scroll','click'].forEach(e=>addEventListener(e,seen,{passive:true,capture:true}));
+setInterval(()=>{if(!document.hidden&&Date.now()-lastIn<30000)active++},1000);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h>0)deepest=Math.max(deepest,Math.min(100,Math.round(scrollY/h*100)))},{passive:true});
+document.addEventListener('click',e=>{clicks++;if(dnt||!e.target.closest)return;const el=e.target.closest('a,button,[role=button]');if(!el||el.closest('#xp'))return;
+  const t=(el.getAttribute('aria-label')||el.textContent||el.id||'').replace(/\s+/g,' ').trim().slice(0,50);if(t&&labels[labels.length-1]!==t){labels.push(t);if(labels.length>25)labels.shift()}},true);
+const view=()=>{if(dnt)return;const h=(location.hash||'#top').slice(0,60);if(pages[pages.length-1]!==h&&pages.length<15)pages.push(h)};view();addEventListener('hashchange',view);
+window.vzSummary=()=>{let ref='';try{if(document.referrer){const r=new URL(document.referrer);if(r.hostname!==location.hostname)ref=r.hostname+r.pathname}}catch(_){}
+  const utm=[...new URLSearchParams(location.search)].filter(([k])=>/^utm_(source|medium|campaign)$/.test(k)).map(([k,v])=>k.slice(4)+'='+v).join(' ').slice(0,120);
+  const u=navigator.userAgentData;
+  return{a:active,t:Math.round((Date.now()-T0)/1000),k:clicks,s:deepest,c:dnt?[]:labels.slice(),p:dnt?[]:pages.slice(),ref:dnt?'':ref,utm:dnt?'':utm,bot:navigator.webdriver?1:0,
+    dev:{plat:(u&&u.platform)||navigator.platform||'',lang:navigator.language||'',tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'',scr:screen.width+'x'+screen.height,mobile:(u&&u.mobile)||/Mobi|Android|iPhone/i.test(navigator.userAgent)?1:0,ua:navigator.userAgent.slice(0,200)}}};
+}
+
 /* ---- Talk to an expert: every "Talk to an expert" button opens this chat (bottom right). Questions go to /agent/getChat.php (agent "expert");
    enquiries go to /agent/sendInquiry.php. A fresh chat starts each time it is opened. Everything shown is inserted as plain text. ---- */
 {
@@ -3372,9 +3419,9 @@ function xRich(el,txt){txt=String(txt).replace(/\s*\u2014\s*|\s+\u2013\s+/g,', '
   flush()}
 const xScroll=()=>{xM.scrollTop=xM.scrollHeight};
 function xOpen(from){clearTimeout(xShutT);xp.classList.remove('shut');xFrom=from||xFrom;
-  X={hist:[],busy:false,form:null,chatId:null,token:null,after:0,human:false,agent:'',pollT:0};xHead(null);xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your assistant here. Ask me about our services, agents, platforms, leadership or offices."));
+  X={hist:[],busy:false,form:null,chatId:null,token:null,after:0,human:false,agent:'',pollT:0};xHead(null);xAgentUi(false);xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your assistant here. Ask me about our services, agents, platforms, leadership or offices."));
   ['What does Veracitiz do?','Which platforms do you work on?','Where are your offices?','Who leads the company?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>xAsk(q));xS.append(b)});
-  xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
+  xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xUl(null);xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
 function xClose(){if(xp.hidden)return;const old=X;if(old){clearTimeout(old.pollT);xEnd(old)}X=null;const done=()=>{xp.hidden=true;xScrim.hidden=true;xp.classList.remove('shut');if(xFrom&&document.contains(xFrom))try{xFrom.focus({preventScroll:true})}catch(_){}};
   if(reduceX){done();return}xp.classList.add('shut');xShutT=setTimeout(done,200)}
 const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({chat_id:st.chatId,token:st.token},a))}).then(async r=>({r,j:await r.json().catch(()=>null)}));
@@ -3382,6 +3429,15 @@ const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'appl
    text/plain keeps it a simple request that the browser still sends while the page is unloading */
 function xEnd(st){if(!st||!st.chatId||st.ended)return;st.ended=true;try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'end',chat_id:st.chatId,token:st.token})}).catch(()=>{})}catch(_){}}
 addEventListener('pagehide',()=>xEnd(X));
+const xAgentIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg>',xDoneIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function xAgentUi(done){const b=document.getElementById('xpAgent');if(!b)return;b.classList.toggle('done',!!done);
+  b.querySelector('.xp-ic').innerHTML=done?xDoneIc:xAgentIc;b.querySelector('b').textContent=done?'Team notified':'Talk to an agent';
+  const ul=document.getElementById('xpUl');if(ul)ul.classList.toggle('ok',!!done);xUl(null)}
+/* the underline glides to the option you point at, and rests under the agent option */
+function xUl(el){const box=document.getElementById('xpTabs'),ul=document.getElementById('xpUl');if(!box||!ul)return;const t=el||document.getElementById('xpAgent');if(!t||!t.offsetWidth)return;
+  ul.style.setProperty('--ux',t.offsetLeft+'px');ul.style.setProperty('--uw',t.offsetWidth+'px');
+  document.querySelectorAll('.xp-tab').forEach(x=>x.classList.toggle('on',x===t))}
+{const box=document.getElementById('xpTabs');if(box){box.addEventListener('mouseover',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('mouseleave',()=>xUl(null));box.addEventListener('focusin',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('focusout',()=>xUl(null));addEventListener('resize',()=>xUl(null))}}
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
 function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
 function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
@@ -3397,7 +3453,8 @@ function xLiveMsg(st,m,agent){
     bc.addEventListener('click',()=>pick('chat'));bp.addEventListener('click',()=>pick('call'));return}
   if(m.sender==='agent'){xHuman(st,agent);const d=xMk('agent');const p=document.createElement('p');p.textContent=m.text;d.append(who(),p);xM.append(d)}}
 function xPoll(st){const tick=async()=>{if(X!==st||!st.chatId)return;
-  try{const {r,j}=await xLiveCall({action:'poll',after:st.after},st);if(X!==st)return;
+  const due=!st.actAt||Date.now()-st.actAt>=30000;if(due)st.actAt=Date.now();
+  try{const {r,j}=await xLiveCall({action:'poll',after:st.after,act:due&&window.vzSummary?window.vzSummary():undefined},st);if(X!==st)return;
     if(r.ok&&j&&j.ok){if(j.choice!==undefined)st.choice=j.choice;const nearEnd=xM.scrollHeight-xM.scrollTop-xM.clientHeight<90;(j.messages||[]).forEach(m=>{st.after=Math.max(st.after,m.id);xLiveMsg(st,m,j.agent)});if((j.messages||[]).length&&nearEnd)xScroll();
       if(j.status==='accepted')xHuman(st,j.agent);if(j.status==='closed'){xEnded(st);return}}
     else if(r.status===404){st.chatId=null;return}}catch(_){}
@@ -3414,7 +3471,7 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   st.busy=true;xI.disabled=xB.disabled=true;xS.textContent='';xI.value='';xM.append(xMk('me',text));
   const wait=xMk('bot wait');wait.setAttribute('aria-label','The assistant is typing');wait.innerHTML='<i></i><i></i><i></i>';xM.append(wait);xScroll();
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);let reply='',bad=false,human=false;
-  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token}),signal:ctl.signal});
+  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined}),signal:ctl.signal});
     const j=await r.json().catch(()=>null);
     if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
     if(r.ok&&j&&j.ok&&j.human){human=true;xHuman(st,st.agent)}
@@ -3425,6 +3482,24 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   if(human){st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true});return}
   if(!bad)st.hist.push({role:'user',content:text},{role:'assistant',content:reply});
   xM.append(xMk(bad?'bot err':'bot',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
+/* "Talk to an agent": a ready-made message goes to our team straight away (no checking), and the same accept, then chat or call, flow follows */
+const X_AGENT_MSG='I would like to talk to an agent.';
+async function xAgent(){const st=X;if(!st||st.busy)return;
+  if(st.human){xM.append(xMk('note','You are already connected with our team.'));xScroll();return}
+  if(st.agentAsked){xM.append(xMk('note','Our team has already been notified. Someone will join this chat shortly.'));xScroll();return}
+  st.busy=true;xI.disabled=xB.disabled=true;xS.textContent='';xM.append(xMk('me',X_AGENT_MSG));
+  const wait=xMk('bot wait');wait.setAttribute('aria-label','Contacting our team');wait.innerHTML='<i></i><i></i><i></i>';xM.append(wait);xScroll();
+  let ok=false,reply='';
+  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',agent_request:true,chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined})});
+    const j=await r.json().catch(()=>null);
+    if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
+    if(r.ok&&j&&j.ok&&j.human){wait.remove();xHuman(st,st.agent);st.busy=false;xI.disabled=xB.disabled=false;return}
+    if(r.ok&&j&&j.ok&&typeof j.reply==='string'){ok=true;reply=j.reply}
+    else reply=(j&&typeof j.error==='string'&&j.error)||'We could not reach our team just now. Please send an enquiry instead.'}
+  catch(_){reply='We could not reach our team just now. Please send an enquiry instead.'}
+  if(X!==st)return;wait.remove();
+  if(ok){st.agentAsked=true;xAgentUi(true);st.hist.push({role:'user',content:X_AGENT_MSG},{role:'assistant',content:reply})}
+  xM.append(xMk(ok?'bot':'bot err',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
 function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.form)){const f=st.form.querySelector('input');if(f)f.focus();return}
   xS.textContent='';xM.append(xMk('bot','Happy to pass this to our team. Please share a few details and we will reply by email.'));
   const f=document.createElement('form');f.className='xq';f.noValidate=true;st.form=f;
@@ -3444,7 +3519,7 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
     const ctx=st.hist.filter(h=>h.role==='user').slice(-5).map(h=>h.content).join(' | ').slice(0,800);
     try{const r=await fetch(XINQ,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,company,message:msg,context:ctx,website:hp.value})});
       const j=await r.json().catch(()=>null);if(X!==st)return;
-      if(r.ok&&j&&j.ok){f.remove();st.form=null;xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
+      if(r.ok&&j&&j.ok){if(st.chatId)xLiveCall({action:'qualify'},st).catch(()=>{});f.remove();st.form=null;xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
       er.textContent=(j&&typeof j.error==='string'&&j.error)||'We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     catch(_){if(X!==st)return;er.textContent='We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     st.sending=false;sb.disabled=false;sb.textContent='Send enquiry'});
@@ -3452,6 +3527,7 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
 xF.addEventListener('submit',e=>{e.preventDefault();xAsk(xI.value)});
 document.getElementById('xpX').addEventListener('click',xClose);
 document.getElementById('xpEnq').addEventListener('click',xEnquiry);
+document.getElementById('xpAgent').addEventListener('click',xAgent);
 xp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();xClose()}});
 document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||a.closest('#xp'))return;
   if(/^\s*talk to an expert\b/i.test(a.textContent)){e.preventDefault();xOpen(a)}});
