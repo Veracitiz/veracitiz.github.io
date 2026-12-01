@@ -790,6 +790,7 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 .xp-f .btn{min-height:44px;padding:0 20px;font-size:14.5px}
 .xp-f .btn:disabled,.xp-f input:disabled{opacity:.6;cursor:default}
 .xp-n{margin:0;padding:0 16px 12px;text-align:center;font-size:12px;color:var(--mute);flex:none;background:var(--card)}
+.xp-n.xp-c{margin-top:-8px;padding-bottom:10px;font-size:11.5px;line-height:1.4}
 .xp-n i{display:inline-block;width:4px;height:4px;margin:0 9px;border-radius:50%;background:currentColor;vertical-align:middle}
 .xq{align-self:stretch;max-width:100%;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);display:grid;gap:10px;animation:in .3s both}
 .xq label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -3043,6 +3044,7 @@ body:not([data-focus]) main>#perspectives{display:none}
   <div class="xp-s" id="xpS"></div>
   <form class="xp-f" id="xpF" autocomplete="off"><input id="xpI" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn go" type="submit" id="xpB">Send</button></form>
   <p class="xp-n">AI can make mistakes<i aria-hidden="true"></i>Powered by Veracitiz</p>
+  <p class="xp-n xp-c">Chats are saved and may be seen by our team, with basic visit info (pages viewed, time on site, country).</p>
 </div>
 <script>
 {
@@ -3353,6 +3355,28 @@ if(reviewSite&&!hidden&&!window.claude){
     if(!prevAt)prevAt=live;ok=true;render()}).catch(()=>{});
 }
 }
+/* ---- visit summary for the "Ask Veracitiz" chat. It stays in this page's memory (nothing is stored in the browser and nothing goes to another site);
+   a short summary is sent to our own chat server together with the visitor's chat messages, so the team can tell a genuine prospect from casual browsing.
+   It holds: seconds of real activity (tab visible and a recent mouse, key, scroll or touch), seconds on the page, number of clicks, what was clicked (button or link
+   names only, never anything typed), which views were opened, how far the page was scrolled, and browser/device basics. If the browser sends "Do Not Track",
+   only the counts and the device basics are sent. ---- */
+{
+const T0=Date.now(),dnt=navigator.doNotTrack==='1'||window.doNotTrack==='1';
+let active=0,lastIn=Date.now(),clicks=0,deepest=0;const labels=[],pages=[];
+const seen=()=>{lastIn=Date.now()};
+['mousemove','keydown','touchstart','scroll','click'].forEach(e=>addEventListener(e,seen,{passive:true,capture:true}));
+setInterval(()=>{if(!document.hidden&&Date.now()-lastIn<30000)active++},1000);
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h>0)deepest=Math.max(deepest,Math.min(100,Math.round(scrollY/h*100)))},{passive:true});
+document.addEventListener('click',e=>{clicks++;if(dnt||!e.target.closest)return;const el=e.target.closest('a,button,[role=button]');if(!el||el.closest('#xp'))return;
+  const t=(el.getAttribute('aria-label')||el.textContent||el.id||'').replace(/\s+/g,' ').trim().slice(0,50);if(t&&labels[labels.length-1]!==t){labels.push(t);if(labels.length>25)labels.shift()}},true);
+const view=()=>{if(dnt)return;const h=(location.hash||'#top').slice(0,60);if(pages[pages.length-1]!==h&&pages.length<15)pages.push(h)};view();addEventListener('hashchange',view);
+window.vzSummary=()=>{let ref='';try{if(document.referrer){const r=new URL(document.referrer);if(r.hostname!==location.hostname)ref=r.hostname+r.pathname}}catch(_){}
+  const utm=[...new URLSearchParams(location.search)].filter(([k])=>/^utm_(source|medium|campaign)$/.test(k)).map(([k,v])=>k.slice(4)+'='+v).join(' ').slice(0,120);
+  const u=navigator.userAgentData;
+  return{a:active,t:Math.round((Date.now()-T0)/1000),k:clicks,s:deepest,c:dnt?[]:labels.slice(),p:dnt?[]:pages.slice(),ref:dnt?'':ref,utm:dnt?'':utm,bot:navigator.webdriver?1:0,
+    dev:{plat:(u&&u.platform)||navigator.platform||'',lang:navigator.language||'',tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'',scr:screen.width+'x'+screen.height,mobile:(u&&u.mobile)||/Mobi|Android|iPhone/i.test(navigator.userAgent)?1:0,ua:navigator.userAgent.slice(0,200)}}};
+}
+
 /* ---- Talk to an expert: every "Talk to an expert" button opens this chat (bottom right). Questions go to /agent/getChat.php (agent "expert");
    enquiries go to /agent/sendInquiry.php. A fresh chat starts each time it is opened. Everything shown is inserted as plain text. ---- */
 {
@@ -3397,7 +3421,8 @@ function xLiveMsg(st,m,agent){
     bc.addEventListener('click',()=>pick('chat'));bp.addEventListener('click',()=>pick('call'));return}
   if(m.sender==='agent'){xHuman(st,agent);const d=xMk('agent');const p=document.createElement('p');p.textContent=m.text;d.append(who(),p);xM.append(d)}}
 function xPoll(st){const tick=async()=>{if(X!==st||!st.chatId)return;
-  try{const {r,j}=await xLiveCall({action:'poll',after:st.after},st);if(X!==st)return;
+  const due=!st.actAt||Date.now()-st.actAt>=30000;if(due)st.actAt=Date.now();
+  try{const {r,j}=await xLiveCall({action:'poll',after:st.after,act:due&&window.vzSummary?window.vzSummary():undefined},st);if(X!==st)return;
     if(r.ok&&j&&j.ok){if(j.choice!==undefined)st.choice=j.choice;const nearEnd=xM.scrollHeight-xM.scrollTop-xM.clientHeight<90;(j.messages||[]).forEach(m=>{st.after=Math.max(st.after,m.id);xLiveMsg(st,m,j.agent)});if((j.messages||[]).length&&nearEnd)xScroll();
       if(j.status==='accepted')xHuman(st,j.agent);if(j.status==='closed'){xEnded(st);return}}
     else if(r.status===404){st.chatId=null;return}}catch(_){}
@@ -3414,7 +3439,7 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   st.busy=true;xI.disabled=xB.disabled=true;xS.textContent='';xI.value='';xM.append(xMk('me',text));
   const wait=xMk('bot wait');wait.setAttribute('aria-label','The assistant is typing');wait.innerHTML='<i></i><i></i><i></i>';xM.append(wait);xScroll();
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);let reply='',bad=false,human=false;
-  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token}),signal:ctl.signal});
+  try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined}),signal:ctl.signal});
     const j=await r.json().catch(()=>null);
     if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
     if(r.ok&&j&&j.ok&&j.human){human=true;xHuman(st,st.agent)}
@@ -3444,7 +3469,7 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
     const ctx=st.hist.filter(h=>h.role==='user').slice(-5).map(h=>h.content).join(' | ').slice(0,800);
     try{const r=await fetch(XINQ,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,company,message:msg,context:ctx,website:hp.value})});
       const j=await r.json().catch(()=>null);if(X!==st)return;
-      if(r.ok&&j&&j.ok){f.remove();st.form=null;xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
+      if(r.ok&&j&&j.ok){if(st.chatId)xLiveCall({action:'qualify'},st).catch(()=>{});f.remove();st.form=null;xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
       er.textContent=(j&&typeof j.error==='string'&&j.error)||'We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     catch(_){if(X!==st)return;er.textContent='We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     st.sending=false;sb.disabled=false;sb.textContent='Send enquiry'});
