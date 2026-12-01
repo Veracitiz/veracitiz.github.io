@@ -3375,9 +3375,13 @@ function xOpen(from){clearTimeout(xShutT);xp.classList.remove('shut');xFrom=from
   X={hist:[],busy:false,form:null,chatId:null,token:null,after:0,human:false,agent:'',pollT:0};xHead(null);xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your assistant here. Ask me about our services, agents, platforms, leadership or offices."));
   ['What does Veracitiz do?','Which platforms do you work on?','Where are your offices?','Who leads the company?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>xAsk(q));xS.append(b)});
   xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
-function xClose(){if(xp.hidden)return;const old=X;if(old){clearTimeout(old.pollT);if(old.chatId)try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'end',chat_id:old.chatId,token:old.token})}).catch(()=>{})}catch(_){}}X=null;const done=()=>{xp.hidden=true;xScrim.hidden=true;xp.classList.remove('shut');if(xFrom&&document.contains(xFrom))try{xFrom.focus({preventScroll:true})}catch(_){}};
+function xClose(){if(xp.hidden)return;const old=X;if(old){clearTimeout(old.pollT);xEnd(old)}X=null;const done=()=>{xp.hidden=true;xScrim.hidden=true;xp.classList.remove('shut');if(xFrom&&document.contains(xFrom))try{xFrom.focus({preventScroll:true})}catch(_){}};
   if(reduceX){done();return}xp.classList.add('shut');xShutT=setTimeout(done,200)}
 const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({chat_id:st.chatId,token:st.token},a))}).then(async r=>({r,j:await r.json().catch(()=>null)}));
+/* tell the server the visitor has left (closing the chat, refreshing or leaving the page), so a sales person is not left waiting or chatting with an empty window.
+   text/plain keeps it a simple request that the browser still sends while the page is unloading */
+function xEnd(st){if(!st||!st.chatId||st.ended)return;st.ended=true;try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'end',chat_id:st.chatId,token:st.token})}).catch(()=>{})}catch(_){}}
+addEventListener('pagehide',()=>xEnd(X));
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
 function xHuman(st,name){if(st.human)return;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
 function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
@@ -3410,7 +3414,7 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);let reply='',bad=false,human=false;
   try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token}),signal:ctl.signal});
     const j=await r.json().catch(()=>null);
-    if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;clearTimeout(st.pollT);xPoll(st)}
+    if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
     if(r.ok&&j&&j.ok&&j.human){human=true;xHuman(st,st.agent)}
     else if(r.ok&&j&&j.ok&&typeof j.reply==='string'&&j.reply.trim())reply=j.reply.trim();
     else{bad=true;reply=(j&&typeof j.error==='string'&&j.error)||'Sorry, I could not answer just now. Please try again in a moment, or use "Send an enquiry" above.'}}
