@@ -755,27 +755,25 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){.xp-t small i{animation:none;box-shadow:0 0 0 3px rgba(34,197,94,.2)}}
 .xp-x{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:border-color .25s,background .25s}
 .xp-x:hover{border-color:var(--a1);background:var(--bg)}
-.xp-enq{display:grid;gap:8px;width:100%;padding:11px 14px 13px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
-.xp-enq>p{margin:0;font:600 12.5px var(--body);color:var(--mute);letter-spacing:.01em}
-.xp-ea{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px}
-.xp-card{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px 9px 9px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:inherit;box-shadow:0 1px 0 rgba(20,23,63,.04);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s,background .22s}
-.xp-card:hover{transform:translateY(-2px);border-color:var(--a1);box-shadow:0 10px 22px -12px rgba(45,46,111,.45)}
-.xp-card:active{transform:translateY(0) scale(.98)}
-.xp-card:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
-.xp-ic{width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--soft1);color:var(--a2);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.xp-card:hover .xp-ic{transform:rotate(-8deg) scale(1.08)}
-.xp-tx{display:grid;gap:1px;min-width:0}
-.xp-tx b{font:600 13.5px/1.25 var(--body);color:inherit}
-.xp-tx small{font:500 11.5px/1.3 var(--body);color:var(--mute)}
-.xp-card.pri{background:linear-gradient(100deg,var(--a2),var(--a1));border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px rgba(45,46,111,.7)}
-.xp-card.pri:hover{border-color:transparent;box-shadow:0 12px 24px -10px rgba(45,46,111,.75)}
-.xp-card.pri .xp-ic{background:rgba(255,255,255,.2);color:#fff}
-.xp-card.pri .xp-tx small{color:rgba(255,255,255,.85)}
-.xp-card.done{background:var(--card);color:var(--ink);border-color:color-mix(in srgb,#22c55e 55%,var(--line));box-shadow:none;cursor:default}
-.xp-card.done:hover{transform:none}
-.xp-card.done .xp-ic{background:color-mix(in srgb,#22c55e 18%,var(--card));color:#15803d}
-.xp-card.done .xp-tx small{color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.xp-card,.xp-ic{transition:none}.xp-card:hover,.xp-card:hover .xp-ic{transform:none}}
+.xp-enq{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:46px;padding:0 14px 0 18px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13.5px var(--body);flex:none}
+.xp-lbl{white-space:nowrap}
+.xp-lbl .l-short{display:none}
+.xp-tabs{position:relative;display:flex;align-items:stretch;gap:16px;height:100%}
+.xp-tab{display:inline-flex;align-items:center;gap:6px;height:100%;padding:0;border:0;background:none;font:600 13px var(--body);color:var(--mute);white-space:nowrap;cursor:pointer;transition:color .2s}
+.xp-tab b{font-weight:600}
+.xp-ic{display:inline-flex;align-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.xp-tab:hover .xp-ic,.xp-tab:focus-visible .xp-ic{transform:rotate(-8deg) scale(1.12)}
+.xp-tab.on,.xp-tab:hover,.xp-tab:focus-visible{color:var(--a2)}
+.xp-tab:focus-visible{outline:2px solid var(--a1);outline-offset:-4px;border-radius:6px}
+.xp-tab.done{color:#15803d;cursor:default}
+.xp-tab.done .xp-ic{transform:none}
+.xp-ul{position:absolute;bottom:-1px;left:var(--ux,0);width:var(--uw,0);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a1));transition:left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),background .3s;pointer-events:none}
+.xp-ul.ok{background:#22c55e}
+@media(prefers-reduced-motion:reduce){.xp-ul,.xp-ic,.xp-tab{transition:none}.xp-tab:hover .xp-ic{transform:none}}
+/* the chat box can be narrow: shorten the label first, then drop it and let the two options share the row */
+.xp{container-type:inline-size}
+@container (max-width:499px){.xp-lbl .l-long{display:none}.xp-lbl .l-short{display:inline}}
+@container (max-width:419px){.xp-lbl{display:none}.xp-tabs{flex:1;justify-content:space-between;gap:10px}.xp-enq{padding:0 16px}}
 .xp-m{flex:1;min-height:0;overflow:auto;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;background:var(--card)}
 .xm{max-width:88%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;animation:in .3s both}
 .xm.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink);display:grid;gap:7px}
@@ -3057,11 +3055,12 @@ body:not([data-focus]) main>#perspectives{display:none}
 <div class="xp-scrim" id="xpScrim" hidden aria-hidden="true"></div>
 <div class="xp" id="xp" role="dialog" aria-label="Ask Veracitiz chat" hidden>
   <div class="xp-h"><span class="xp-av"><img src="../assets/vz-favicon.svg" alt="" width="24" height="24"></span><div class="xp-t"><b>Ask Veracitiz</b><small><i></i>Chat with our assistant</small></div><button type="button" class="xp-x" id="xpX" aria-label="Close chat">×</button></div>
-  <div class="xp-enq">
-    <p>Want a person to reply?</p>
-    <div class="xp-ea">
-      <button type="button" class="xp-card pri" id="xpAgent"><span class="xp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg></span><span class="xp-tx"><b>Talk to an agent</b><small>Chat or call, right away</small></span></button>
-      <button type="button" class="xp-card" id="xpEnq"><span class="xp-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><span class="xp-tx"><b>Send an enquiry</b><small>We reply by email</small></span></button>
+  <div class="xp-enq" role="group" aria-label="Talk to a person">
+    <span class="xp-lbl"><span class="l-long">Want a person to reply?</span><span class="l-short">Want a person?</span></span>
+    <div class="xp-tabs" id="xpTabs">
+      <button type="button" class="xp-tab on" id="xpAgent"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg></span><b>Talk to an agent</b></button>
+      <button type="button" class="xp-tab" id="xpEnq"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><b>Send an enquiry</b></button>
+      <i class="xp-ul" id="xpUl" aria-hidden="true"></i>
     </div>
   </div>
   <div class="xp-m" id="xpM" role="log" aria-live="polite"></div>
@@ -3422,7 +3421,7 @@ const xScroll=()=>{xM.scrollTop=xM.scrollHeight};
 function xOpen(from){clearTimeout(xShutT);xp.classList.remove('shut');xFrom=from||xFrom;
   X={hist:[],busy:false,form:null,chatId:null,token:null,after:0,human:false,agent:'',pollT:0};xHead(null);xAgentUi(false);xM.textContent='';xS.textContent='';xM.append(xMk('bot',"Hello, welcome to Veracitiz! I'm your assistant here. Ask me about our services, agents, platforms, leadership or offices."));
   ['What does Veracitiz do?','Which platforms do you work on?','Where are your offices?','Who leads the company?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>xAsk(q));xS.append(b)});
-  xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
+  xI.value='';xI.disabled=xB.disabled=false;xScrim.hidden=false;xp.hidden=false;xUl(null);xM.scrollTop=0;setTimeout(()=>xI.focus({preventScroll:true}),50)}
 function xClose(){if(xp.hidden)return;const old=X;if(old){clearTimeout(old.pollT);xEnd(old)}X=null;const done=()=>{xp.hidden=true;xScrim.hidden=true;xp.classList.remove('shut');if(xFrom&&document.contains(xFrom))try{xFrom.focus({preventScroll:true})}catch(_){}};
   if(reduceX){done();return}xp.classList.add('shut');xShutT=setTimeout(done,200)}
 const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({chat_id:st.chatId,token:st.token},a))}).then(async r=>({r,j:await r.json().catch(()=>null)}));
@@ -3431,8 +3430,14 @@ const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'appl
 function xEnd(st){if(!st||!st.chatId||st.ended)return;st.ended=true;try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'end',chat_id:st.chatId,token:st.token})}).catch(()=>{})}catch(_){}}
 addEventListener('pagehide',()=>xEnd(X));
 const xAgentIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg>',xDoneIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function xAgentUi(done){const b=document.getElementById('xpAgent');if(!b)return;b.classList.toggle('done',!!done);b.classList.toggle('pri',!done);
-  b.querySelector('.xp-ic').innerHTML=done?xDoneIc:xAgentIc;b.querySelector('b').textContent=done?'Team notified':'Talk to an agent';b.querySelector('small').textContent=done?'Someone will join shortly':'Chat or call, right away'}
+function xAgentUi(done){const b=document.getElementById('xpAgent');if(!b)return;b.classList.toggle('done',!!done);
+  b.querySelector('.xp-ic').innerHTML=done?xDoneIc:xAgentIc;b.querySelector('b').textContent=done?'Team notified':'Talk to an agent';
+  const ul=document.getElementById('xpUl');if(ul)ul.classList.toggle('ok',!!done);xUl(null)}
+/* the underline glides to the option you point at, and rests under the agent option */
+function xUl(el){const box=document.getElementById('xpTabs'),ul=document.getElementById('xpUl');if(!box||!ul)return;const t=el||document.getElementById('xpAgent');if(!t||!t.offsetWidth)return;
+  ul.style.setProperty('--ux',t.offsetLeft+'px');ul.style.setProperty('--uw',t.offsetWidth+'px');
+  document.querySelectorAll('.xp-tab').forEach(x=>x.classList.toggle('on',x===t))}
+{const box=document.getElementById('xpTabs');if(box){box.addEventListener('mouseover',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('mouseleave',()=>xUl(null));box.addEventListener('focusin',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('focusout',()=>xUl(null));addEventListener('resize',()=>xUl(null))}}
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
 function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
 function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
