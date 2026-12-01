@@ -767,7 +767,8 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 .xp-tab:focus-visible{outline:2px solid var(--a1);outline-offset:-4px;border-radius:6px}
 .xp-tab.done{color:#15803d;cursor:default}
 .xp-tab.done .xp-ic{transform:none}
-.xp-ul{position:absolute;bottom:-1px;left:var(--ux,0);width:var(--uw,0);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a1));transition:left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),background .3s;pointer-events:none}
+.xp-ul{position:absolute;bottom:-1px;left:var(--ux,0);width:var(--uw,0);height:3px;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a1));opacity:0;transition:left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),background .3s,opacity .2s;pointer-events:none}
+.xp-ul.show{opacity:1}
 .xp-ul.ok{background:#22c55e}
 @media(prefers-reduced-motion:reduce){.xp-ul,.xp-ic,.xp-tab{transition:none}.xp-tab:hover .xp-ic{transform:none}}
 /* the chat box can be narrow: shorten the label first, then drop it and let the two options share the row */
@@ -806,7 +807,6 @@ footer .social svg{width:19px;height:19px;fill:currentColor}
 .xp-f .btn{min-height:44px;padding:0 20px;font-size:14.5px}
 .xp-f .btn:disabled,.xp-f input:disabled{opacity:.6;cursor:default}
 .xp-n{margin:0;padding:0 16px 12px;text-align:center;font-size:12px;color:var(--mute);flex:none;background:var(--card)}
-.xp-n.xp-c{margin-top:-8px;padding-bottom:10px;font-size:11.5px;line-height:1.4}
 .xp-n i{display:inline-block;width:4px;height:4px;margin:0 9px;border-radius:50%;background:currentColor;vertical-align:middle}
 .xq{align-self:stretch;max-width:100%;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);display:grid;gap:10px;animation:in .3s both}
 .xq label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--mute)}
@@ -3058,7 +3058,7 @@ body:not([data-focus]) main>#perspectives{display:none}
   <div class="xp-enq" role="group" aria-label="Talk to a person">
     <span class="xp-lbl"><span class="l-long">Want a person to reply?</span><span class="l-short">Want a person?</span></span>
     <div class="xp-tabs" id="xpTabs">
-      <button type="button" class="xp-tab on" id="xpAgent"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg></span><b>Talk to an agent</b></button>
+      <button type="button" class="xp-tab" id="xpAgent"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg></span><b>Talk to an agent</b></button>
       <button type="button" class="xp-tab" id="xpEnq"><span class="xp-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><b>Send an enquiry</b></button>
       <i class="xp-ul" id="xpUl" aria-hidden="true"></i>
     </div>
@@ -3067,7 +3067,6 @@ body:not([data-focus]) main>#perspectives{display:none}
   <div class="xp-s" id="xpS"></div>
   <form class="xp-f" id="xpF" autocomplete="off"><input id="xpI" type="text" maxlength="500" placeholder="Type your question" aria-label="Your question"><button class="btn go" type="submit" id="xpB">Send</button></form>
   <p class="xp-n">AI can make mistakes<i aria-hidden="true"></i>Powered by Veracitiz</p>
-  <p class="xp-n xp-c">Chats are saved and may be seen by our team, with basic visit info (pages viewed, time on site, country).</p>
 </div>
 <script>
 {
@@ -3430,17 +3429,19 @@ const xLiveCall=(a,st)=>fetch(XLIVE,{method:'POST',headers:{'Content-Type':'appl
 function xEnd(st){if(!st||!st.chatId||st.ended)return;st.ended=true;try{fetch(XLIVE,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'end',chat_id:st.chatId,token:st.token})}).catch(()=>{})}catch(_){}}
 addEventListener('pagehide',()=>xEnd(X));
 const xAgentIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M19.5 19a4 4 0 0 1-4 3h-2"/></svg>',xDoneIc='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function xAgentUi(done){const b=document.getElementById('xpAgent');if(!b)return;b.classList.toggle('done',!!done);
-  b.querySelector('.xp-ic').innerHTML=done?xDoneIc:xAgentIc;b.querySelector('b').textContent=done?'Team notified':'Talk to an agent';
+function xAgentUi(done,label){const b=document.getElementById('xpAgent');if(!b)return;b.classList.toggle('done',!!done);
+  b.querySelector('.xp-ic').innerHTML=done?xDoneIc:xAgentIc;b.querySelector('b').textContent=done?(label||'Team notified'):'Talk to an agent';
   const ul=document.getElementById('xpUl');if(ul)ul.classList.toggle('ok',!!done);xUl(null)}
-/* the underline glides to the option you point at, and rests under the agent option */
-function xUl(el){const box=document.getElementById('xpTabs'),ul=document.getElementById('xpUl');if(!box||!ul)return;const t=el||document.getElementById('xpAgent');if(!t||!t.offsetWidth)return;
-  ul.style.setProperty('--ux',t.offsetLeft+'px');ul.style.setProperty('--uw',t.offsetWidth+'px');
-  document.querySelectorAll('.xp-tab').forEach(x=>x.classList.toggle('on',x===t))}
+/* the underline shows only under the option you point at, or under the one that is selected (the agent request once sent, or the enquiry form while it is open) */
+function xSel(){const ag=document.getElementById('xpAgent');if(ag&&ag.classList.contains('done'))return ag;if(X&&X.form&&document.contains(X.form))return document.getElementById('xpEnq');return null}
+function xUl(el){const box=document.getElementById('xpTabs'),ul=document.getElementById('xpUl');if(!box||!ul)return;const t=el||xSel();
+  document.querySelectorAll('.xp-tab').forEach(x=>x.classList.toggle('on',x===t));
+  if(!t||!t.offsetWidth){ul.classList.remove('show');return}
+  ul.style.setProperty('--ux',t.offsetLeft+'px');ul.style.setProperty('--uw',t.offsetWidth+'px');ul.classList.add('show')}
 {const box=document.getElementById('xpTabs');if(box){box.addEventListener('mouseover',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('mouseleave',()=>xUl(null));box.addEventListener('focusin',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('focusout',()=>xUl(null));addEventListener('resize',()=>xUl(null))}}
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
-function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent)}
-function xEnded(st){clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
+function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent);xAgentUi(true,'Agent connected')}
+function xEnded(st){st.agentAsked=false;xAgentUi(false);clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
 function xLiveMsg(st,m,agent){
   const who=(txt)=>{const n=document.createElement('small');n.textContent=agent||'Veracitiz';return n};
   if(m.sender==='system'&&m.kind==='offer'){xHuman(st,agent);st.choice=null;const d=xMk('agent offer');const p=document.createElement('p');p.textContent=m.text;
@@ -3509,7 +3510,7 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
   const hp=document.createElement('input');hp.type='text';hp.name='website';hp.className='hp';hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');f.append(hp);
   const er=document.createElement('p');er.className='xe';er.setAttribute('role','alert');f.append(er);
   const ac=document.createElement('div');ac.className='xa';const sb=document.createElement('button');sb.type='submit';sb.className='btn go';sb.textContent='Send enquiry';const cb=document.createElement('button');cb.type='button';cb.className='btn line';cb.textContent='Cancel';ac.append(sb,cb);f.append(ac);
-  cb.addEventListener('click',()=>{f.remove();st.form=null});
+  cb.addEventListener('click',()=>{f.remove();st.form=null;xUl(null)});
   f.addEventListener('submit',async e=>{e.preventDefault();if(st.sending)return;
     const v=id=>f.querySelector('#'+id).value.trim(),name=v('xqN'),email=v('xqE'),company=v('xqC'),msg=v('xqM');let bad=null;
     f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
@@ -3519,11 +3520,11 @@ function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.fo
     const ctx=st.hist.filter(h=>h.role==='user').slice(-5).map(h=>h.content).join(' | ').slice(0,800);
     try{const r=await fetch(XINQ,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,company,message:msg,context:ctx,website:hp.value})});
       const j=await r.json().catch(()=>null);if(X!==st)return;
-      if(r.ok&&j&&j.ok){if(st.chatId)xLiveCall({action:'qualify'},st).catch(()=>{});f.remove();st.form=null;xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
+      if(r.ok&&j&&j.ok){if(st.chatId)xLiveCall({action:'qualify'},st).catch(()=>{});f.remove();st.form=null;xUl(null);xM.append(xMk('bot','Thank you, '+name+'. We have received your enquiry and will reply to '+email+' soon.'));xScroll();return}
       er.textContent=(j&&typeof j.error==='string'&&j.error)||'We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     catch(_){if(X!==st)return;er.textContent='We could not send your enquiry just now. Please write to info@veracitiz.com.'}
     st.sending=false;sb.disabled=false;sb.textContent='Send enquiry'});
-  xM.append(f);xScroll();setTimeout(()=>{const n=f.querySelector('input');if(n)n.focus({preventScroll:true});xScroll()},60)}
+  xM.append(f);xUl(null);xScroll();setTimeout(()=>{const n=f.querySelector('input');if(n)n.focus({preventScroll:true});xScroll()},60)}
 xF.addEventListener('submit',e=>{e.preventDefault();xAsk(xI.value)});
 document.getElementById('xpX').addEventListener('click',xClose);
 document.getElementById('xpEnq').addEventListener('click',xEnquiry);
