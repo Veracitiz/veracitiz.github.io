@@ -251,8 +251,8 @@ p{margin:0}
 .rm-arc{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 10;opacity:.55;animation:rmflow 1.4s linear infinite;transition:opacity .3s,stroke-width .3s}
 .rm-arc.on{opacity:1;stroke-width:4.5}
 @keyframes rmflow{to{stroke-dashoffset:-26}}
-.rm-chip{position:absolute;transform:translate(-50%,-50%);padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:600 12px var(--body);color:var(--mute);white-space:nowrap;box-shadow:0 8px 18px -12px rgba(20,30,80,.4);transition:color .3s,border-color .3s}
-.rm-chip.on{color:var(--ink)}
+.rm-tx{font:600 13px var(--body);fill:var(--mute);letter-spacing:.2px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;transition:fill .3s}
+.rm-tx.on{fill:var(--c)}
 .rm-n{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
 .rm-n:focus-visible{outline:2px solid var(--a1);outline-offset:4px}
 .rm-dot{position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent),0 6px 14px -4px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -280,7 +280,7 @@ p{margin:0}
 .rm-list{display:none}
 @media(max-width:1000px){
   .rmap{aspect-ratio:auto;padding:14px;border-radius:26px;background:var(--card)}
-  .rm-svg,.rm-n,.rm-chip,.rm-p,.rm-hint{display:none}
+  .rm-svg,.rm-n,.rm-p,.rm-hint{display:none}
   .rm-list{display:grid;gap:0;position:relative}
   .rm-list::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:3px;border-radius:3px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px)}
   .rm-li{position:relative;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:0 12px;width:100%;text-align:left;border:0;background:none;padding:10px 6px;border-radius:18px;cursor:pointer;color:inherit;font:inherit}
@@ -3286,9 +3286,12 @@ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const grid=[...Array(11)].map((_,k)=>`<line class="rm-g" x1="${60+k*100}" y1="24" x2="${60+k*100}" y2="${H-24}"/>`).join('');
 const mid=i=>{const o=OFF[i],h=OFF[0],cy=Math.min(h.y,o.y)-80,cx=(h.x+o.x)/2;return{cx,cy,px:(h.x+2*cx+o.x)/4,py:(h.y+2*cy+o.y)/4}};
 const arcs=[1,2,3].map(i=>{const o=OFF[i],m=mid(i);return`<path class="rm-arc" data-i="${i}" style="stroke:var(--n${i})" d="M${OFF[0].x} ${OFF[0].y} Q${m.cx} ${m.cy} ${o.x} ${o.y}"/>`}).join('');
-const chips=[1,2,3].map(i=>{const m=mid(i);return`<span class="rm-chip" data-i="${i}" style="left:${m.px/W*100}%;top:${m.py/H*100}%">${diff(OFF[i].u)}</span>`}).join('');
+/* the time difference is written ALONG each curve, just above the line. Left-pointing curves are drawn from the office towards HQ so the words always read left to right. */
+const tp=i=>{const o=OFF[i],h=OFF[0],m=mid(i),f=o.x<h.x;return`M${f?o.x:h.x} ${f?o.y:h.y} Q${m.cx} ${m.cy} ${f?h.x:o.x} ${f?h.y:o.y}`};
+const tdefs=[1,2,3].map(i=>`<path id="rmt${i}" d="${tp(i)}" fill="none"/>`).join('');
+const ttxt=[1,2,3].map(i=>`<text class="rm-tx" data-i="${i}" dy="-9" style="--c:var(--n${i})"><textPath href="#rmt${i}" xlink:href="#rmt${i}" startOffset="${i===3?40:50}%" text-anchor="middle">${diff(OFF[i].u)}</textPath></text>`).join('');
 const dots=OFF.map((o,i)=>`<button type="button" class="rm-n" data-i="${i}" style="left:${o.x/W*100}%;top:${o.y/H*100}%;--c:var(--n${i})" aria-pressed="false" aria-label="${o.c}, ${o.r}. Show address"><span class="rm-dot"></span><span class="rm-l ${o.l}"><b></b><i data-tz="${i}">--:--</i></span></button>`).join('');
-box.innerHTML=`<div class="rmap rv" id="rmap" role="group" aria-label="Our offices on a time zone map"><svg class="rm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${grid}${arcs}</svg>${chips}${dots}<aside class="rm-p" id="rmp" aria-live="polite"><div class="rm-ph"><h3></h3><div class="rm-pt"><span></span></div></div><div class="rm-pr"></div><div class="rm-pa">${PIN}<span></span></div><div class="rm-chips"></div></aside><div class="rm-hint">Click a dot to see its address</div><div class="rm-list"></div></div>`;
+box.innerHTML=`<div class="rmap rv" id="rmap" role="group" aria-label="Our offices on a time zone map"><svg class="rm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>${tdefs}</defs>${grid}${arcs}${ttxt}</svg>${dots}<aside class="rm-p" id="rmp" aria-live="polite"><div class="rm-ph"><h3></h3><div class="rm-pt"><span></span></div></div><div class="rm-pr"></div><div class="rm-pa">${PIN}<span></span></div><div class="rm-chips"></div></aside><div class="rm-hint">Click a dot to see its address</div><div class="rm-list"></div></div>`;
 box.querySelectorAll('.rm-n').forEach(b=>b.querySelector('b').textContent=OFF[+b.dataset.i].c);
 const list=box.querySelector('.rm-list');
 OFF.forEach((o,i)=>{const li=mk('button','rm-li');li.type='button';li.dataset.i=i;li.style.setProperty('--c','var(--n'+i+')');li.setAttribute('aria-expanded','false');
@@ -3300,7 +3303,7 @@ const P=document.getElementById('rmp'),pc=P.querySelector('h3'),pr=P.querySelect
 let sel=0;
 const select=(i,anim)=>{sel=i;const o=OFF[i];
   box.querySelectorAll('.rm-n').forEach(n=>{const on=+n.dataset.i===i;n.classList.toggle('on',on);n.setAttribute('aria-pressed',on)});
-  box.querySelectorAll('.rm-arc,.rm-chip').forEach(a=>a.classList.toggle('on',i===0||+a.dataset.i===i));
+  box.querySelectorAll('.rm-arc,.rm-tx').forEach(a=>a.classList.toggle('on',i===0||+a.dataset.i===i));
   box.querySelectorAll('.rm-li').forEach(l=>{const on=+l.dataset.i===i;l.classList.toggle('on',on);l.setAttribute('aria-expanded',on)});
   P.style.setProperty('--c','var(--n'+i+')');pc.textContent=o.c;pr.textContent=o.r;pa.textContent=o.a;pt.textContent=clk(o.z);
   pch.textContent='';[utc(o.u),diff(o.u)].forEach(x=>pch.append(mk('span','',x)));
