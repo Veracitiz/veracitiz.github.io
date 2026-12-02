@@ -3441,7 +3441,7 @@ function xUl(el){const box=document.getElementById('xpTabs'),ul=document.getElem
 {const box=document.getElementById('xpTabs');if(box){box.addEventListener('mouseover',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('mouseleave',()=>xUl(null));box.addEventListener('focusin',e=>{const t=e.target.closest('.xp-tab');if(t)xUl(t)});box.addEventListener('focusout',()=>xUl(null));addEventListener('resize',()=>xUl(null))}}
 function xHead(who){const sm=xp.querySelector('.xp-t small');if(sm&&sm.lastChild)sm.lastChild.nodeValue=who?'Chatting with '+who:'Chat with our assistant';xI.placeholder=who?'Type your message to '+who:'Type your question';xI.setAttribute('aria-label',who?'Your message':'Your question')}
 function xHuman(st,name){if(st.human)return;st.choice=st.choice||null;st.human=true;st.agent=name||'our team';xS.textContent='';xHead(st.agent);xAgentUi(true,'Agent connected')}
-function xEnded(st){st.agentAsked=false;xAgentUi(false);clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
+function xEnded(st){st.agentAsked=false;st.hist=[];xAgentUi(false);clearTimeout(st.pollT);xM.querySelectorAll('.xo .btn').forEach(b=>b.disabled=true);st.human=false;st.chatId=null;st.token=null;st.after=0;xHead(null);xM.append(xMk('note','This chat has ended. You can keep asking the assistant, or send an enquiry.'));xScroll()}
 function xLiveMsg(st,m,agent){
   const who=(txt)=>{const n=document.createElement('small');n.textContent=agent||'Veracitiz';return n};
   if(m.sender==='system'&&m.kind==='offer'){xHuman(st,agent);st.choice=null;const d=xMk('agent offer');const p=document.createElement('p');p.textContent=m.text;
@@ -3471,18 +3471,18 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   if(st.human&&st.chatId)return xSendHuman(st,text);
   st.busy=true;xI.disabled=xB.disabled=true;xS.textContent='';xI.value='';xM.append(xMk('me',text));
   const wait=xMk('bot wait');wait.setAttribute('aria-label','The assistant is typing');wait.innerHTML='<i></i><i></i><i></i>';xM.append(wait);xScroll();
-  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);let reply='',bad=false,human=false;
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),45000);let reply='',bad=false,human=false,asked=false;
   try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined}),signal:ctl.signal});
     const j=await r.json().catch(()=>null);
     if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
-    if(r.ok&&j&&j.ok&&j.requested){st.agentAsked=true;xAgentUi(true)}      /* the visitor asked for a person in their own words: same as pressing Talk to an agent */
+    if(r.ok&&j&&j.ok&&j.requested){st.agentAsked=true;asked=true;xAgentUi(true)}      /* the visitor asked for a person in their own words: same as pressing Talk to an agent */
     if(r.ok&&j&&j.ok&&j.human){human=true;xHuman(st,st.agent)}
     else if(r.ok&&j&&j.ok&&typeof j.reply==='string'&&j.reply.trim())reply=j.reply.trim();
     else{bad=true;reply=(j&&typeof j.error==='string'&&j.error)||'Sorry, I could not answer just now. Please try again in a moment, or use "Send an enquiry" above.'}}
   catch(_){bad=true;reply='Sorry, I could not reach the assistant just now. Please try again in a moment, or use "Send an enquiry" above.'}
   clearTimeout(to);if(X!==st)return;wait.remove();
   if(human){st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true});return}
-  if(!bad)st.hist.push({role:'user',content:text},{role:'assistant',content:reply});
+  if(!bad&&!asked)st.hist.push({role:'user',content:text},{role:'assistant',content:reply})      /* a request for a person is not kept as context for the assistant */;
   xM.append(xMk(bad?'bot err':'bot',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
 /* "Talk to an agent": a ready-made message goes to our team straight away (no checking), and the same accept, then chat or call, flow follows */
 const X_AGENT_MSG='I would like to talk to an agent.';
@@ -3500,7 +3500,7 @@ async function xAgent(){const st=X;if(!st||st.busy)return;
     else reply=(j&&typeof j.error==='string'&&j.error)||'We could not reach our team just now. Please send an enquiry instead.'}
   catch(_){reply='We could not reach our team just now. Please send an enquiry instead.'}
   if(X!==st)return;wait.remove();
-  if(ok){st.agentAsked=true;xAgentUi(true);st.hist.push({role:'user',content:X_AGENT_MSG},{role:'assistant',content:reply})}
+  if(ok){st.agentAsked=true;xAgentUi(true)}
   xM.append(xMk(ok?'bot':'bot err',reply));xScroll();st.busy=false;xI.disabled=xB.disabled=false;xI.focus({preventScroll:true})}
 function xEnquiry(){const st=X;if(!st)return;if(st.form&&document.contains(st.form)){const f=st.form.querySelector('input');if(f)f.focus();return}
   xS.textContent='';xM.append(xMk('bot','Happy to pass this to our team. Please share a few details and we will reply by email.'));
