@@ -244,16 +244,56 @@ p{margin:0}
 @media(max-width:900px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* offices */
-.offs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.off{padding:26px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.off .time{font:600 40px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.off .time small{font-size:15px;color:var(--mute);margin-left:4px;font-weight:500}
-.off h3{margin-top:18px}
-.off p{color:var(--mute);font-size:14px;margin-top:6px}
-.off .live{position:absolute;top:22px;right:22px;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}}
-@media(max-width:1000px){.offs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.offs{grid-template-columns:minmax(0,1fr)}}
+.offs{position:relative}
+.rmap{--n0:var(--a2);--n1:var(--a1);--n2:var(--a3);--n3:color-mix(in srgb,var(--a2) 55%,var(--a1));position:relative;aspect-ratio:1120/420;border-radius:32px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:radial-gradient(60% 80% at 20% 10%,color-mix(in srgb,var(--a1) 14%,transparent),transparent 70%),radial-gradient(50% 70% at 90% 90%,color-mix(in srgb,var(--a3) 10%,transparent),transparent 70%),var(--card)}
+.rm-svg{position:absolute;inset:0;width:100%;height:100%}
+.rm-g{stroke:var(--ink);stroke-opacity:.06}
+.rm-arc{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:3 10;opacity:.55;animation:rmflow 1.4s linear infinite;transition:opacity .3s,stroke-width .3s}
+.rm-arc.on{opacity:1;stroke-width:4.5}
+@keyframes rmflow{to{stroke-dashoffset:-26}}
+.rm-tx{font:600 13px var(--body);fill:var(--mute);letter-spacing:.2px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;transition:fill .3s}
+.rm-tx.on{fill:var(--c)}
+.rm-n{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.rm-n:focus-visible{outline:2px solid var(--a1);outline-offset:4px}
+.rm-dot{position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;background:var(--c);border:4px solid var(--card);box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent),0 6px 14px -4px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rm-dot::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,transparent);z-index:-1;transition:transform .3s,opacity .3s}
+.rm-n:hover .rm-dot,.rm-n.on .rm-dot{transform:scale(1.25)}
+.rm-n.on .rm-dot{animation:rmping 2s infinite}
+@keyframes rmping{70%{box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 0%,transparent),0 6px 14px -4px color-mix(in srgb,var(--c) 70%,transparent)}}
+.rm-l{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+.rm-l.b{top:100%;margin-top:8px}.rm-l.t{bottom:100%;margin-bottom:8px}
+.rm-l b{display:block;font:600 clamp(14px,1.55vw,19px) var(--display);color:var(--ink)}
+.rm-l i{display:block;font:500 clamp(12px,1.1vw,14px) var(--body);font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:1px}
+.rm-p{position:absolute;top:18px;right:18px;width:clamp(270px,34%,410px);padding:14px 18px 14px;border-radius:22px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 22px 40px -26px rgba(20,30,80,.55)}
+.rm-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.rm-p h3{font:600 clamp(18px,1.8vw,22px)/1.1 var(--display);letter-spacing:-.02em}
+.rm-pt{font:600 clamp(18px,1.8vw,22px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--c)}
+.rm-pr{color:var(--mute);font-size:13px;margin-top:2px}
+.rm-pa{display:flex;gap:8px;align-items:flex-start;margin-top:9px;font-size:clamp(12.5px,.95vw,13.5px);line-height:1.42;color:var(--ink)}
+.rm-pa svg{flex:none;margin-top:1px;color:var(--c)}
+.rm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rm-chips span{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--ink);font:600 11.5px var(--body)}
+.rm-p.swap{animation:rmswap .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rmswap{from{opacity:0;transform:translateY(10px)}}
+.rm-hint{position:absolute;right:22px;bottom:14px;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.rm-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent)}
+.rm-list{display:none}
+@media(max-width:1000px){
+  .rmap{aspect-ratio:auto;padding:14px;border-radius:26px;background:var(--card)}
+  .rm-svg,.rm-n,.rm-p,.rm-hint{display:none}
+  .rm-list{display:grid;gap:0;position:relative}
+  .rm-list::before{content:"";position:absolute;left:25px;top:30px;bottom:30px;width:3px;border-radius:3px;background:repeating-linear-gradient(to bottom,var(--line) 0 6px,transparent 6px 12px)}
+  .rm-li{position:relative;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:0 12px;width:100%;text-align:left;border:0;background:none;padding:10px 6px;border-radius:18px;cursor:pointer;color:inherit;font:inherit}
+  .rm-li:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+  .rm-li .rm-dot{position:relative;inset:auto;margin:0 0 0 14px;grid-row:1;grid-column:1}
+  .rm-li.on{background:color-mix(in srgb,var(--c) 8%,var(--card))}
+  .rm-li b{font:600 18px var(--display);display:block}.rm-li small{color:var(--mute);font-size:13.5px}
+  .rm-li .lt{font:600 24px var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;grid-column:3;grid-row:1}
+  .rm-li .dd{grid-column:2/4;display:none;padding:6px 0 4px;font-size:14px;line-height:1.5}
+  .rm-li.on .dd{display:block}
+  .rm-li .dd p{display:flex;gap:8px;align-items:flex-start}.rm-li .dd svg{flex:none;margin-top:3px;color:var(--c)}
+  .rm-li .dd .rm-chips{margin-top:8px}
+}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
@@ -921,8 +961,6 @@ img.ibmb{height:auto;background:#fff;padding:6px;border-radius:12px;box-shadow:0
  .jn{display:grid;grid-template-columns:48px 1fr;column-gap:16px}
  .jn .dot{width:48px;height:48px;grid-row:span 2;box-shadow:none}
  .jn h3{margin-top:4px}
- .offs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .off{padding:18px}.off .time{font-size:26px}.off .time small{display:none}.off h3{margin-top:12px;font-size:17px}.off p{font-size:13px}.off .live{top:16px;right:16px}
  .stats div{padding:22px 18px}
  .aw{padding:16px}.aw b{font-size:22px}
  .ldetail{padding:22px;min-height:0}
@@ -3235,9 +3273,45 @@ const INDID=['bfsi','pharma','retail','manufacturing','utilities','telecom','avi
 document.getElementById('ind').innerHTML=IND.map(([t,d,p],i)=>`<a href="#${INDID[i]}" aria-label="${t}"><h3>${t}</h3><p>${d}</p><small>${p}</small></a>`).join('');
 
 /* offices */
-const OFF=[['Navi Mumbai','India · HQ','Asia/Kolkata','A-704, Technocity, Mahape'],['Dubai','UAE · Middle East','Asia/Dubai','DMCC, Jewellery & Gemplex 3'],['Port Louis','Mauritius · Africa','Indian/Mauritius','Harbour Front Building'],['Singapore','Southeast Asia','Asia/Singapore','Serving Southeast Asia']];
-document.getElementById('offs').innerHTML=OFF.map(([c,r,z,a],i)=>`<article class="off rv"><span class="live" aria-hidden="true"></span><div class="time" id="tz${i}">--:--</div><h3>${c}</h3><p>${r}<br>${a}</p></article>`).join('');
-const tick=()=>OFF.forEach(([,,z],i)=>{document.getElementById('tz'+i).innerHTML=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date())+'<small>local</small>'});tick();setInterval(tick,15000);
+const OFF=[{c:'Navi Mumbai',r:'India · HQ',a:'A-805, Technocity Plot No. X-4/1 and X, 4/2, Mahape Road, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710',z:'Asia/Kolkata',u:5.5,x:430,y:205,l:'b'},{c:'Dubai',r:'UAE · Middle East',a:'DMCC, Jewellery & Gemplex 3',z:'Asia/Dubai',u:4,x:150,y:100,l:'t'},{c:'Port Louis',r:'Mauritius · Africa',a:'Harbour Front Building',z:'Indian/Mauritius',u:4,x:150,y:335,l:'b'},{c:'Singapore',r:'Southeast Asia',a:'Serving Southeast Asia',z:'Asia/Singapore',u:8,x:880,y:310,l:'b'}];
+{
+/* Global presence: the offices on a time zone map. Click (or press Enter on) a dot to show that office's address, local time and time difference in the panel at the top right.
+   On phones the map becomes a list and the details open under the office you tap. Everything is drawn in code. Addresses are inserted as plain text. */
+const W=1120,H=420,box=document.getElementById('offs');
+const PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>';
+const diff=u=>{const m=Math.round((u-OFF[0].u)*60);if(!m)return'Headquarters';const a=Math.abs(m),t=(a>=60?Math.floor(a/60)+' h ':'')+(a%60?a%60+' m ':'');return t+(m<0?'behind HQ':'ahead of HQ')};
+const utc=u=>'UTC'+(u<0?'-':'+')+Math.floor(Math.abs(u))+(Math.abs(u)%1?':30':':00');
+const clk=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const grid=[...Array(11)].map((_,k)=>`<line class="rm-g" x1="${60+k*100}" y1="24" x2="${60+k*100}" y2="${H-24}"/>`).join('');
+const mid=i=>{const o=OFF[i],h=OFF[0],cy=Math.min(h.y,o.y)-80,cx=(h.x+o.x)/2;return{cx,cy,px:(h.x+2*cx+o.x)/4,py:(h.y+2*cy+o.y)/4}};
+const arcs=[1,2,3].map(i=>{const o=OFF[i],m=mid(i);return`<path class="rm-arc" data-i="${i}" style="stroke:var(--n${i})" d="M${OFF[0].x} ${OFF[0].y} Q${m.cx} ${m.cy} ${o.x} ${o.y}"/>`}).join('');
+/* the time difference is written ALONG each curve, just above the line. Left-pointing curves are drawn from the office towards HQ so the words always read left to right. */
+const tp=i=>{const o=OFF[i],h=OFF[0],m=mid(i),f=o.x<h.x;return`M${f?o.x:h.x} ${f?o.y:h.y} Q${m.cx} ${m.cy} ${f?h.x:o.x} ${f?h.y:o.y}`};
+const tdefs=[1,2,3].map(i=>`<path id="rmt${i}" d="${tp(i)}" fill="none"/>`).join('');
+const ttxt=[1,2,3].map(i=>`<text class="rm-tx" data-i="${i}" dy="-9" style="--c:var(--n${i})"><textPath href="#rmt${i}" xlink:href="#rmt${i}" startOffset="${i===3?40:50}%" text-anchor="middle">${diff(OFF[i].u)}</textPath></text>`).join('');
+const dots=OFF.map((o,i)=>`<button type="button" class="rm-n" data-i="${i}" style="left:${o.x/W*100}%;top:${o.y/H*100}%;--c:var(--n${i})" aria-pressed="false" aria-label="${o.c}, ${o.r}. Show address"><span class="rm-dot"></span><span class="rm-l ${o.l}"><b></b><i data-tz="${i}">--:--</i></span></button>`).join('');
+box.innerHTML=`<div class="rmap rv" id="rmap" role="group" aria-label="Our offices on a time zone map"><svg class="rm-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>${tdefs}</defs>${grid}${arcs}${ttxt}</svg>${dots}<aside class="rm-p" id="rmp" aria-live="polite"><div class="rm-ph"><h3></h3><div class="rm-pt"><span></span></div></div><div class="rm-pr"></div><div class="rm-pa">${PIN}<span></span></div><div class="rm-chips"></div></aside><div class="rm-hint">Click a dot to see its address</div><div class="rm-list"></div></div>`;
+box.querySelectorAll('.rm-n').forEach(b=>b.querySelector('b').textContent=OFF[+b.dataset.i].c);
+const list=box.querySelector('.rm-list');
+OFF.forEach((o,i)=>{const li=mk('button','rm-li');li.type='button';li.dataset.i=i;li.style.setProperty('--c','var(--n'+i+')');li.setAttribute('aria-expanded','false');
+  const dot=mk('span','rm-dot'),tx=mk('div'),b=mk('b','',o.c),sm=mk('small','',o.r),t=mk('span','lt');t.dataset.tz=i;t.textContent='--:--';
+  const dd=mk('div','dd'),p=mk('p'),pin=document.createElement('span');pin.innerHTML=PIN;const at=mk('span','',o.a);p.append(pin.firstChild,at);
+  const ch=mk('div','rm-chips');[utc(o.u),diff(o.u)].forEach(x=>ch.append(mk('span','',x)));dd.append(p,ch);
+  tx.append(b,sm);li.append(dot,tx,t,dd);list.append(li)});
+const P=document.getElementById('rmp'),pc=P.querySelector('h3'),pr=P.querySelector('.rm-pr'),pa=P.querySelector('.rm-pa span'),pt=P.querySelector('.rm-pt span'),pch=P.querySelector('.rm-chips');
+let sel=0;
+const select=(i,anim)=>{sel=i;const o=OFF[i];
+  box.querySelectorAll('.rm-n').forEach(n=>{const on=+n.dataset.i===i;n.classList.toggle('on',on);n.setAttribute('aria-pressed',on)});
+  box.querySelectorAll('.rm-arc,.rm-tx').forEach(a=>a.classList.toggle('on',i===0||+a.dataset.i===i));
+  box.querySelectorAll('.rm-li').forEach(l=>{const on=+l.dataset.i===i;l.classList.toggle('on',on);l.setAttribute('aria-expanded',on)});
+  P.style.setProperty('--c','var(--n'+i+')');pc.textContent=o.c;pr.textContent=o.r;pa.textContent=o.a;pt.textContent=clk(o.z);
+  pch.textContent='';[utc(o.u),diff(o.u)].forEach(x=>pch.append(mk('span','',x)));
+  if(anim){P.classList.remove('swap');void P.offsetWidth;P.classList.add('swap')}};
+box.addEventListener('click',e=>{const t=e.target.closest('.rm-n,.rm-li');if(t)select(+t.dataset.i,true)});
+const tick=()=>{box.querySelectorAll('[data-tz]').forEach(el=>{el.textContent=clk(OFF[+el.dataset.tz].z)});pt.textContent=clk(OFF[sel].z)};
+select(0,false);tick();setInterval(tick,15000);
+}
 
 /* perspectives with generated art */
 const PE=[['Agentic AI','Why most agent pilots stall, and the data work that gets them to production'],['Data foundations','Agentic data engineering: what self-healing pipelines change for data teams'],['Governance','Agent identities, permissions, and audit trails: a checklist for CIOs']];
