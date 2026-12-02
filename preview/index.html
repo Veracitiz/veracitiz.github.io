@@ -3475,6 +3475,7 @@ async function xAsk(text){const st=X;text=String(text).trim().slice(0,500);if(!s
   try{const r=await fetch(XAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:'expert',message:text,history:st.hist.slice(-6),chat_id:st.chatId,token:st.token,act:window.vzSummary?window.vzSummary():undefined}),signal:ctl.signal});
     const j=await r.json().catch(()=>null);
     if(r.ok&&j&&j.ok&&typeof j.chat_id==='string'&&typeof j.token==='string'&&st.chatId!==j.chat_id){st.chatId=j.chat_id;st.token=j.token;st.after=0;st.ended=false;clearTimeout(st.pollT);xPoll(st)}
+    if(r.ok&&j&&j.ok&&j.requested){st.agentAsked=true;xAgentUi(true)}      /* the visitor asked for a person in their own words: same as pressing Talk to an agent */
     if(r.ok&&j&&j.ok&&j.human){human=true;xHuman(st,st.agent)}
     else if(r.ok&&j&&j.ok&&typeof j.reply==='string'&&j.reply.trim())reply=j.reply.trim();
     else{bad=true;reply=(j&&typeof j.error==='string'&&j.error)||'Sorry, I could not answer just now. Please try again in a moment, or use "Send an enquiry" above.'}}
