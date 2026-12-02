@@ -3273,7 +3273,7 @@ const INDID=['bfsi','pharma','retail','manufacturing','utilities','telecom','avi
 document.getElementById('ind').innerHTML=IND.map(([t,d,p],i)=>`<a href="#${INDID[i]}" aria-label="${t}"><h3>${t}</h3><p>${d}</p><small>${p}</small></a>`).join('');
 
 /* offices */
-const OFF=[{c:'Navi Mumbai',r:'India · HQ',a:'A-805, Technocity Plot No. X-4/1 and X, 4/2, Mahape Road, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710',z:'Asia/Kolkata',u:5.5,x:430,y:165,l:'b'},{c:'Dubai',r:'UAE · Middle East',a:'DMCC, Jewellery & Gemplex 3',z:'Asia/Dubai',u:4,x:150,y:78,l:'t'},{c:'Port Louis',r:'Mauritius · Africa',a:'Harbour Front Building',z:'Indian/Mauritius',u:4,x:150,y:262,l:'b'},{c:'Singapore',r:'Southeast Asia',a:'Serving Southeast Asia',z:'Asia/Singapore',u:8,x:880,y:245,l:'b'}];
+const OFF=[{c:'Navi Mumbai',r:'India · HQ',a:'A-805, Technocity Plot No. X-4/1 and X, 4/2, Mahape Road, Reliance Corporate Park, MIDC Industrial Area, Ghansoli, Navi Mumbai, Maharashtra 400710',z:'Asia/Kolkata',u:5.5,x:430,y:165,l:'b'},{c:'Dubai',r:'UAE · Middle East',a:'DMCC, Jewellery & Gemplex 3',z:'Asia/Dubai',u:4,x:150,y:78,l:'t'},{c:'Port Louis',r:'Mauritius · Africa',a:'Harbour Front Building',z:'Indian/Mauritius',u:4,x:150,y:250,l:'b'},{c:'Singapore',r:'Southeast Asia',a:'Serving Southeast Asia',z:'Asia/Singapore',u:8,x:880,y:238,l:'b'}];
 {
 /* Global presence: the offices on a time zone map. Click (or press Enter on) a dot to show that office's address, local time and time difference in the panel at the top right.
    On phones the map becomes a list and the details open under the office you tap. Everything is drawn in code. Addresses are inserted as plain text. */
